@@ -1,1674 +1,1087 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NammaDrivers — Tamil Nadu &amp; South India’s Trusted Highway Network</title>
-  <meta name="description" content="NammaDrivers connects verified Truck Drivers, Fleet Owners, and 24/7 Highway Mechanics across Tamil Nadu and all of South India." />
+  <title>NammaDrivers — South India’s Highway Network for Truck Drivers, Owners &amp; Mechanics</title>
+  <meta name="description" content="NammaDrivers connects truck drivers, truck owners, fleet managers, and highway mechanics across Tamil Nadu and South India. Download NammaDrivers v1.0.0 for Windows and Android." />
+  <meta name="keywords" content="NammaDrivers, Tamil Nadu truck drivers, South India logistics, highway mechanic assistance, fleet management Windows app, transport platform India" />
+  <link rel="canonical" href="https://nammadrivers.com/" />
 
-  <!-- Google Fonts: Outfit, Inter + All 5 Indic Scripts -->
+  <!-- Open Graph & Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nammadrivers.com/" />
+  <meta property="og:title" content="NammaDrivers — South India’s Transport &amp; Highway Network" />
+  <meta property="og:description" content="Connecting truck drivers, fleet owners, and highway mechanics across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana." />
+  <meta property="og:site_name" content="NammaDrivers" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NammaDrivers — South India’s Highway Network" />
+  <meta name="twitter:description" content="Built for truck drivers, truck owners, fleet managers, and highway mechanics across Tamil Nadu and South India." />
+  <meta name="theme-color" content="#0A1324" />
+
+  <!-- Original Vector Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts: Outfit, Plus Jakarta Sans + All 5 Indic Scripts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Three.js r128 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Design System Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'sans-serif'],
-            display: ['Outfit', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'sans-serif'],
-          },
-          colors: {
-            plumDeep: '#0e0b1a',
-            plumMid: '#1a1230',
-            saffron: '#ff9f1c',
-            emeraldHw: '#00d68f',
-            coral: '#ff4d6d',
-            cyanElec: '#00c2ff',
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    /* =========================================
-       CORE THEME: WARM SUNSET-INDIGO & STORYBOOK BENTO
-       ========================================= */
-    body {
-      background: linear-gradient(180deg, #0e0b1a 0%, #161029 45%, #1a1230 100%);
-      color: #f8fafc;
-      overflow-x: hidden;
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0e0b1a; }
-    ::-webkit-scrollbar-thumb { background: #2e224e; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #ff9f1c; }
-
-    /* Indic Script Typography & Layout Safety Rules */
-    html[lang="ta"] body,
-    html[lang="hi"] body,
-    html[lang="te"] body,
-    html[lang="kn"] body,
-    html[lang="ml"] body {
-      line-height: 1.58;
-      letter-spacing: 0.01em;
-    }
-    html[lang="ta"] h1, html[lang="hi"] h1, html[lang="te"] h1, html[lang="kn"] h1, html[lang="ml"] h1 {
-      font-size: clamp(1.55rem, 3.5vw, 2.75rem) !important;
-      line-height: 1.28 !important;
-    }
-    html[lang="ta"] h2, html[lang="hi"] h2, html[lang="te"] h2, html[lang="kn"] h2, html[lang="ml"] h2 {
-      font-size: clamp(1.4rem, 2.9vw, 2.35rem) !important;
-      line-height: 1.34 !important;
-    }
-    html[lang="ta"] button, html[lang="hi"] button, html[lang="te"] button, html[lang="kn"] button, html[lang="ml"] button,
-    html[lang="ta"] a, html[lang="hi"] a, html[lang="te"] a, html[lang="kn"] a, html[lang="ml"] a {
-      white-space: normal;
-      line-height: 1.38;
-    }
-
-    /* Tactile 3D-Layered Glass & Metallic Bento Cards */
-    .bento-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(26, 18, 48, 0.78) 100%);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 20px 45px -15px rgba(0, 0, 0, 0.72),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.35);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .bento-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 159, 28, 0.42);
-      box-shadow:
-        0 26px 55px -14px rgba(0, 0, 0, 0.8),
-        0 0 28px rgba(255, 159, 28, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    }
-
-    .nav-glass {
-      background: rgba(14, 11, 26, 0.78);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    /* Highway Signboard Badges */
-    .nh-badge {
-      background: linear-gradient(180deg, #047857 0%, #065f46 100%);
-      border: 2px solid #ffffff;
-      box-shadow: 0 4px 14px rgba(0, 214, 143, 0.35);
-    }
-    .nh-badge-gold {
-      background: linear-gradient(180deg, #ff9f1c 0%, #d97706 100%);
-      border: 2px solid #fef3c7;
-      color: #0e0b1a;
-      box-shadow: 0 4px 16px rgba(255, 159, 28, 0.4);
-    }
-
-    /* Floating Highway Ticker */
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: tickerMove 34s linear infinite;
-    }
-    .ticker-track:hover { animation-play-state: paused; }
-
-    /* Hero 3D Canvas */
-    #cinema-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      outline: none;
-    }
-    .cinema-ui-fade {
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .cinema-ui-hidden {
-      opacity: 0;
-      transform: translateY(-14px) scale(0.98);
-      pointer-events: none;
-    }
-
-    /* 3D Perspective South India Map Stage */
-    .map-3d-stage {
-      perspective: 1200px;
-    }
-    .map-3d-board {
-      transform-style: preserve-3d;
-      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .map-3d-board.tilted {
-      transform: rotateX(24deg) rotateZ(-4deg) scale(0.97);
-    }
-    .map-3d-board.flat {
-      transform: rotateX(0deg) rotateZ(0deg) scale(1);
-    }
-
-    /* Map Animations */
-    @keyframes routeDash { to { stroke-dashoffset: -48; } }
-    .route-flow { stroke-dasharray: 8 8; animation: routeDash 1.3s linear infinite; }
-
-    @keyframes waveFloat {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(10px); }
-    }
-    .ocean-wave { animation: waveFloat 5s ease-in-out infinite; }
-
-    @keyframes hubPulse {
-      0% { transform: scale(1); opacity: 0.85; }
-      100% { transform: scale(2.6); opacity: 0; }
-    }
-    .hub-pulse { transform-box: fill-box; transform-origin: center; animation: hubPulse 2.2s ease-out infinite; }
-
-    .state-shape {
-      transition: opacity 0.3s ease, filter 0.3s ease;
-    }
-    .state-dimmed { opacity: 0.28; }
-
-    .district-pin {
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .district-pin:hover { transform: scale(1.22); }
-
-    /* Friendly Character Animations */
-    @keyframes charBreathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    .char-breathe { animation: charBreathe 3.2s ease-in-out infinite; }
-    @keyframes charWave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(16deg); } 55% { transform: rotate(-10deg); } 80% { transform: rotate(12deg); } }
-    .char-wave { transform-box: fill-box; transform-origin: bottom center; animation: charWave 2.2s ease-in-out infinite; }
-    @keyframes charBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-    .char-blink { transform-box: fill-box; transform-origin: center; animation: charBlink 4s ease-in-out infinite; }
-    @keyframes wrenchTurn { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(18deg); } }
-    .char-wrench { transform-box: fill-box; transform-origin: 30% 70%; animation: wrenchTurn 2s ease-in-out infinite; }
-
-    /* Scroll Reveal */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .panel-fade { animation: panelIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
+  <!-- Non-blocking Three.js r128 + Modular Application Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/highway-scene.js" defer></script>
+  <script src="js/south-india-map.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
-<body class="font-sans antialiased selection:bg-saffron/30 selection:text-amber-200">
+<body>
 
-  <!-- =========================================
-       1. NAVBAR WITH 6-LANGUAGE SWITCHER
-       ========================================= -->
-  <header class="fixed top-0 inset-x-0 z-50 nav-glass">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
-        <!-- Brand Logo -->
-        <a href="#cinema" class="flex items-center gap-2.5 group shrink-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-saffron via-amber-500 to-coral flex items-center justify-center shadow-lg shadow-saffron/30 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6 text-plumDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 3h13v11H1z"/><path d="M14 8h4l3 3v3h-7V8z"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+  <a href="#main-content" class="skip-link" data-i18n="skip_main">Skip to main content</a>
+
+  <!-- =========================================================================
+       HEADER & SIX-LANGUAGE NAVIGATION BAR
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#world" class="brand-link" aria-label="NammaDrivers Home">
+        <span class="brand-icon">
+          <img src="assets/favicon.svg" alt="NammaDrivers emblem" width="28" height="28" />
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">Namma<span>Drivers</span></span>
+          <span class="brand-domain">nammadrivers.com</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#world" data-i18n="nav_world">World</a>
+        <a href="#map-section" data-i18n="nav_map">3D Map</a>
+        <a href="#ecosystem" data-i18n="nav_ecosystem">Journey</a>
+        <a href="#sos-demo" data-i18n="nav_sos">Highway SOS</a>
+        <a href="#roles" data-i18n="nav_roles">Roles</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-wrap">
+          <button id="langToggleBtn" type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langDropdown">
+            <svg width="16" height="16" fill="none" stroke="var(--saffron)" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
             </svg>
+            <span id="langBadgeText">English</span>
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <div id="langDropdown" class="lang-menu" role="listbox" aria-label="Select Language" hidden>
+            <button type="button" role="option" class="lang-option is-active" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
+            <button type="button" role="option" class="lang-option" data-lang="ta"><span>தமிழ்</span><span class="lang-code">TA</span></button>
+            <button type="button" role="option" class="lang-option" data-lang="hi"><span>हिन्दी</span><span class="lang-code">HI</span></button>
+            <button type="button" role="option" class="lang-option" data-lang="te"><span>తెలుగు</span><span class="lang-code">TE</span></button>
+            <button type="button" role="option" class="lang-option" data-lang="kn"><span>ಕನ್ನಡ</span><span class="lang-code">KN</span></button>
+            <button type="button" role="option" class="lang-option" data-lang="ml"><span>മലയാളം</span><span class="lang-code">ML</span></button>
           </div>
-          <div>
-            <span class="font-display font-black text-lg sm:text-xl tracking-tight text-white">Namma<span class="text-saffron">Drivers</span></span>
-            <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-amber-200/70 -mt-1">nammadrivers.com</span>
-          </div>
+        </div>
+
+        <a href="#download" class="btn btn-primary nav-cta-desktop">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span data-i18n="nav_cta">Download App</span>
         </a>
 
-        <!-- Desktop Links -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-200">
-          <a href="#cinema" class="hover:text-saffron transition-colors" data-i18n="nav_cinema">Cinema</a>
-          <a href="#map-section" class="hover:text-saffron transition-colors" data-i18n="nav_map">South India 3D Map</a>
-          <a href="#roles" class="hover:text-saffron transition-colors" data-i18n="nav_roles">Roles</a>
-          <a href="#trust" class="hover:text-saffron transition-colors" data-i18n="nav_trust">Trust</a>
-          <a href="#download" class="hover:text-saffron transition-colors" data-i18n="nav_download">Download</a>
-        </nav>
-
-        <!-- Right Controls: 6-Language Dropdown + Get App -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div class="relative">
-            <button id="langMenuBtn" onclick="toggleLangMenu()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-bold text-white transition-all">
-              <svg class="w-4 h-4 text-saffron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
-              <span id="currentLangLabel">EN</span>
-              <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div id="langDropdown" class="hidden absolute right-0 mt-2 w-44 rounded-2xl bg-[#161029]/95 backdrop-blur-xl border border-white/15 shadow-2xl p-1.5 z-50">
-              <button onclick="setLanguage('en')" class="lang-opt w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-saffron/20 text-white flex justify-between"><span>English</span><span class="text-saffron">EN</span></button>
-              <button onclick="setLanguage('ta')" class="lang-opt w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-saffron/20 text-white flex justify-between"><span>தமிழ்</span><span class="text-emeraldHw">TA</span></button>
-              <button onclick="setLanguage('hi')" class="lang-opt w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-saffron/20 text-white flex justify-between"><span>हिन्दी</span><span class="text-cyanElec">HI</span></button>
-              <button onclick="setLanguage('te')" class="lang-opt w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-saffron/20 text-white flex justify-between"><span>తెలుగు</span><span class="text-coral">TE</span></button>
-              <button onclick="setLanguage('kn')" class="lang-opt w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-saffron/20 text-white flex justify-between"><span>ಕನ್ನಡ</span><span class="text-purple-400">KN</span></button>
-              <button onclick="setLanguage('ml')" class="lang-opt w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-saffron/20 text-white flex justify-between"><span>മലയാളം</span><span class="text-emeraldHw">ML</span></button>
-            </div>
-          </div>
-
-          <a href="#download" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-saffron to-coral text-plumDeep font-extrabold text-xs sm:text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-saffron/30">
-            <span data-i18n="nav_cta">Get App</span>
-          </a>
-
-          <button id="mobileMenuBtn" aria-label="Menu" class="lg:hidden p-2 rounded-xl bg-white/10 border border-white/15 text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
-        </div>
+        <button id="mobileNavBtn" type="button" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-[#0e0b1a]/95 backdrop-blur-xl px-4 py-4 space-y-2">
-      <a href="#cinema" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-semibold" data-i18n="nav_cinema">Cinema</a>
-      <a href="#map-section" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-semibold" data-i18n="nav_map">South India 3D Map</a>
-      <a href="#roles" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-semibold" data-i18n="nav_roles">Roles</a>
-      <a href="#trust" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-semibold" data-i18n="nav_trust">Trust</a>
-      <a href="#download" class="mobile-link block px-4 py-2.5 rounded-xl bg-gradient-to-r from-saffron to-coral text-plumDeep font-extrabold text-center" data-i18n="nav_cta">Get App</a>
+    <div id="mobileNavDrawer" class="mobile-drawer" hidden>
+      <a href="#world" data-i18n="nav_world">World</a>
+      <a href="#map-section" data-i18n="nav_map">3D Map</a>
+      <a href="#ecosystem" data-i18n="nav_ecosystem">Journey</a>
+      <a href="#sos-demo" data-i18n="nav_sos">Highway SOS</a>
+      <a href="#roles" data-i18n="nav_roles">Roles</a>
+      <a href="#download" data-i18n="nav_download">Download</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#download" class="btn btn-primary" data-i18n="nav_cta">Download App</a>
     </div>
   </header>
 
-  <main>
-    <!-- =========================================
-         2. CARTOON-CINEMATIC 3D ANIMATED HIGHWAY WORLD (100VH)
-         ========================================= -->
-    <section id="cinema" class="relative w-full h-screen min-h-[700px] max-h-[1080px] overflow-hidden bg-plumDeep">
-      <canvas id="cinema-canvas" class="absolute inset-0 w-full h-full"></canvas>
+  <main id="main-content">
 
-      <!-- WebGL Fallback -->
-      <div id="webglFallback" class="hidden absolute inset-0 flex items-center justify-center bg-gradient-to-b from-plumMid to-plumDeep p-6 text-center z-10">
-        <div class="bento-card rounded-3xl p-8 max-w-md">
-          <h2 class="font-display font-bold text-2xl text-saffron">NammaDrivers 3D Highway</h2>
-          <p class="mt-2 text-sm text-slate-300">Enable WebGL to experience the live 3D South Indian Highway movie.</p>
+    <!-- =======================================================================
+         SECTION 1 — CINEMATIC 3D SOUTH INDIAN HIGHWAY HERO
+         ======================================================================= -->
+    <section id="world" class="hero-section">
+      <canvas id="highway-canvas" aria-label="Interactive 3D animated South Indian highway world with NammaDrivers truck, bus, container truck, auto-rickshaw, mechanic van, roadside tea stall, petrol bunk, coconut palms, hills, and birds"></canvas>
+
+      <!-- Graceful Illustrated SVG Fallback when WebGL is unavailable -->
+      <div id="webglFallback" class="webgl-fallback" hidden>
+        <svg viewBox="0 0 820 320" width="760" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="fbSkyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0A1324"/>
+              <stop offset="62%" stop-color="#C85A28"/>
+              <stop offset="100%" stop-color="#F2B705"/>
+            </linearGradient>
+          </defs>
+          <rect width="820" height="220" rx="22" fill="url(#fbSkyGrad)"/>
+          <circle cx="650" cy="84" r="34" fill="#FEF08A" opacity="0.92"/>
+          <path d="M0 220 L140 132 L290 198 L450 120 L635 190 L820 138 V220 Z" fill="#13223D" opacity="0.82"/>
+          <rect y="218" width="820" height="102" fill="#1E293B"/>
+          <line x1="0" y1="268" x2="820" y2="268" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="28 20"/>
+          <g transform="translate(245, 168)">
+            <rect x="0" y="18" width="212" height="72" rx="8" fill="#0A1324" stroke="#F2B705" stroke-width="3"/>
+            <text x="106" y="60" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, sans-serif" font-weight="900" font-size="20">NAMMA DRIVERS</text>
+            <path d="M216 34 H270 L288 54 V90 H216 Z" fill="#E85D1A"/>
+            <rect x="234" y="42" width="32" height="20" rx="3" fill="#BAE6FD"/>
+            <circle cx="48" cy="94" r="18" fill="#0F172A" stroke="#CBD5E1" stroke-width="5"/>
+            <circle cx="170" cy="94" r="18" fill="#0F172A" stroke="#CBD5E1" stroke-width="5"/>
+            <circle cx="252" cy="94" r="18" fill="#0F172A" stroke="#CBD5E1" stroke-width="5"/>
+          </g>
+        </svg>
+        <p data-i18n="webgl_fallback_msg">Interactive 3D highway preview requires WebGL. You are viewing the illustrated South Indian highway scene.</p>
+      </div>
+
+      <div class="hero-scrim-top"></div>
+      <div class="hero-scrim-bottom"></div>
+
+      <!-- Editorial Hero Overlay Card -->
+      <div id="heroContentLayer" class="hero-overlay-card">
+        <div class="hero-badges">
+          <span class="nh-badge">NH-44</span>
+          <span class="hero-pill" data-i18n="hero_pill">Tamil Nadu &amp; South India Transport Network</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="hero_h1_a">Connecting South India’s</span>
+          <span class="hero-title-accent" data-i18n="hero_h1_b">Drivers, Owners &amp; Mechanics.</span>
+        </h1>
+
+        <p class="hero-sub" data-i18n="hero_sub">
+          A dedicated transport ecosystem built for Tamil Nadu and South Indian highways—bringing truck drivers, fleet owners, and roadside mechanics together on Windows and Android.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="https://github.com/madhuran9345/nummadrivers/releases/latest/download/NammaDrivers-Setup.exe" download="NammaDrivers-Setup.exe" data-download-platform="windows" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+            <span data-i18n="hero_btn_win">Windows .EXE</span>
+          </a>
+          <a href="https://github.com/madhuran9345/nummadrivers/releases/latest/download/NammaDrivers.apk" download="NammaDrivers.apk" data-download-platform="android" class="btn btn-glass">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span data-i18n="hero_btn_apk">Android .APK</span>
+          </a>
+          <a href="#map-section" class="hero-map-link">
+            <span data-i18n="hero_btn_map">Explore 3D Map</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
         </div>
       </div>
 
-      <!-- Seamless Top & Bottom Blend -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0e0b1a]/80 to-transparent z-10"></div>
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0e0b1a] via-[#0e0b1a]/60 to-transparent z-10"></div>
-
-      <!-- Hero Storybook Card -->
-      <div id="heroOverlay" class="cinema-ui-fade absolute top-20 sm:top-24 left-4 right-4 sm:left-8 sm:right-auto z-20 max-w-xl">
-        <div class="bento-card rounded-3xl p-5 sm:p-7">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="nh-badge px-2.5 py-0.5 rounded-lg text-[11px] font-black tracking-wider text-white">NH-44</span>
-            <span class="nh-badge-gold px-2.5 py-0.5 rounded-lg text-[11px] font-black tracking-wider">NH-38 • NH-48</span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emeraldHw/15 border border-emeraldHw/30 text-[11px] font-bold text-emeraldHw">
-              <span class="w-2 h-2 rounded-full bg-emeraldHw animate-ping"></span>
-              <span data-i18n="hero_badge">5 South Indian States Live</span>
-            </span>
-          </div>
-
-          <h1 class="font-display font-black text-3xl sm:text-5xl tracking-tight text-white leading-[1.08]">
-            <span data-i18n="hero_title_1">South India’s Highway</span>
-            <span class="block bg-gradient-to-r from-saffron via-amber-200 to-cyanElec bg-clip-text text-transparent" data-i18n="hero_title_2">Family, Connected 24/7.</span>
-          </h1>
-
-          <p class="mt-3 text-xs sm:text-sm text-slate-200/90 leading-relaxed" data-i18n="hero_subtitle">
-            Connecting RTO-verified Truck Drivers, experienced Fleet Owners, and 24/7 Highway Mechanics across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh &amp; Telangana.
-          </p>
-
-          <div class="mt-5 flex flex-wrap items-center gap-3">
-            <button onclick="triggerOfficialDownload('windows')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-saffron to-amber-400 text-plumDeep font-extrabold text-xs sm:text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-saffron/30">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
-              <span data-i18n="btn_win">Windows .EXE</span>
-            </button>
-            <button onclick="triggerOfficialDownload('android')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-cyanElec/40 text-white font-bold text-xs sm:text-sm active:scale-95 transition-all shadow-lg shadow-cyanElec/20">
-              <svg class="w-4 h-4 text-cyanElec shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              <span data-i18n="btn_apk">Android .APK</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hide UI / Cinema Button -->
-      <div class="absolute top-20 sm:top-24 right-4 sm:right-8 z-30">
-        <button onclick="toggleCinemaUI()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-plumDeep/80 backdrop-blur-md border border-white/20 text-xs font-bold text-white hover:border-saffron transition-all">
-          <svg class="w-4 h-4 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-          <span id="toggleUiLabel" data-i18n="btn_hide_ui">Hide UI / Cinema</span>
+      <!-- Top-Right Cinema & Reset Controls -->
+      <div class="hero-top-controls">
+        <button id="resetCamBtn" type="button" class="cinema-chip">
+          <span data-i18n="btn_reset_cam">Reset View</span>
+        </button>
+        <button id="cinemaToggleBtn" type="button" class="cinema-chip">
+          <svg width="15" height="15" fill="none" stroke="#FDE68A" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+          <span id="cinemaToggleText" data-i18n="btn_hide_ui">Cinema Mode</span>
         </button>
       </div>
 
-      <!-- Camera Director & Lighting Controls -->
-      <div class="absolute bottom-5 sm:bottom-7 inset-x-3 sm:inset-x-0 z-30 flex justify-center">
-        <div class="bg-plumDeep/85 backdrop-blur-xl border border-white/15 rounded-2xl sm:rounded-full px-3 py-2 flex flex-wrap items-center justify-center gap-1.5 shadow-2xl max-w-5xl">
-          <div class="flex flex-wrap items-center justify-center gap-1">
-            <button onclick="setCameraMode('auto')" id="cam-auto" class="cam-btn px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-saffron text-plumDeep" data-i18n="cam_auto">Auto Cinema</button>
-            <button onclick="setCameraMode('eagle')" id="cam-eagle" class="cam-btn px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10" data-i18n="cam_eagle">Eagle View</button>
-            <button onclick="setCameraMode('front')" id="cam-front" class="cam-btn px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10" data-i18n="cam_front">Front</button>
-            <button onclick="setCameraMode('side')" id="cam-side" class="cam-btn px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10" data-i18n="cam_side">Side</button>
-            <button onclick="setCameraMode('rear')" id="cam-rear" class="cam-btn px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10" data-i18n="cam_rear">Rear</button>
+      <!-- Bottom Camera Director & Sunrise-to-Night Dock -->
+      <div class="hero-dock-wrap">
+        <div class="hero-drag-hint" data-i18n="hero_drag_hint">Drag scene to orbit • Scroll to zoom • Choose a camera angle below</div>
+        <div class="hero-dock">
+          <div class="dock-group" role="group" aria-label="Camera Presets">
+            <button type="button" class="dock-pill is-active" data-cam="auto" data-i18n="cam_auto">Auto Cinema</button>
+            <button type="button" class="dock-pill" data-cam="aerial" data-i18n="cam_aerial">Wide Aerial</button>
+            <button type="button" class="dock-pill" data-cam="front" data-i18n="cam_front">Low Front</button>
+            <button type="button" class="dock-pill" data-cam="side" data-i18n="cam_side">Side Track</button>
+            <button type="button" class="dock-pill" data-cam="rear" data-i18n="cam_rear">Rear Follow</button>
+            <button type="button" class="dock-pill" data-cam="eagle" data-i18n="cam_eagle">Eagle-Eye</button>
+            <button type="button" class="dock-pill" data-cam="landscape" data-i18n="cam_landscape">Wide Landscape</button>
           </div>
-          <span class="hidden sm:inline-block w-px h-5 bg-white/15 mx-1"></span>
-          <div class="flex flex-wrap items-center justify-center gap-1">
-            <button onclick="setLightingMode('sunset')" id="light-sunset" class="light-btn px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-gradient-to-r from-saffron to-coral text-plumDeep" data-i18n="light_sunset">Golden Sunset</button>
-            <button onclick="setLightingMode('day')" id="light-day" class="light-btn px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10" data-i18n="light_day">Vibrant Day</button>
-            <button onclick="setLightingMode('night')" id="light-night" class="light-btn px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10" data-i18n="light_night">Highway Night</button>
+          <span class="dock-divider" aria-hidden="true"></span>
+          <div class="dock-group" role="group" aria-label="Time of Day Environment">
+            <button type="button" class="dock-pill" data-env="sunrise" data-i18n="env_sunrise">Sunrise</button>
+            <button type="button" class="dock-pill" data-env="day" data-i18n="env_day">Bright Day</button>
+            <button type="button" class="dock-pill is-active-env" data-env="sunset" data-i18n="env_sunset">Golden Sunset</button>
+            <button type="button" class="dock-pill" data-env="night" data-i18n="env_night">Highway Night</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================
-         FLOATING ANIMATED HIGHWAY PULSE TICKER
-         ========================================= -->
-    <div class="border-y border-white/10 bg-plumMid/90 py-3 overflow-hidden relative z-20">
-      <div class="ticker-track gap-10 text-xs sm:text-sm font-semibold text-amber-100">
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emeraldHw"></span> NH-44 Madurai: Air-brake SOS resolved in 14 mins</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-saffron"></span> NH-38 Thoothukudi Port: 40ft Container dispatched to Chennai</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyanElec"></span> NH-48 Bengaluru–Chennai: 24/7 Tyre &amp; Diesel Mechanics Active</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-coral"></span> NH-66 Kochi–Mangaluru: Express Coastal Freight Online</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emeraldHw"></span> NH-16 Visakhapatnam–Vijayawada: Port Corridor Verified</span>
-        <!-- Duplicate for seamless loop -->
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emeraldHw"></span> NH-44 Madurai: Air-brake SOS resolved in 14 mins</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-saffron"></span> NH-38 Thoothukudi Port: 40ft Container dispatched to Chennai</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyanElec"></span> NH-48 Bengaluru–Chennai: 24/7 Tyre &amp; Diesel Mechanics Active</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-coral"></span> NH-66 Kochi–Mangaluru: Express Coastal Freight Online</span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emeraldHw"></span> NH-16 Visakhapatnam–Vijayawada: Port Corridor Verified</span>
-      </div>
-    </div>
-
-    <!-- =========================================
-         3. HUGE 3D-STYLED INTERACTIVE SOUTH INDIA & TAMIL NADU MAP
-         ========================================= -->
-    <section id="map-section" class="py-16 sm:py-24 relative">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
-          <div class="max-w-2xl">
-            <span class="inline-block px-3 py-1 rounded-full bg-saffron/15 border border-saffron/30 text-saffron text-xs font-extrabold uppercase tracking-widest" data-i18n="map_eyebrow">3D South India &amp; Tamil Nadu Atlas</span>
-            <h2 class="mt-3 font-display font-black text-3xl sm:text-5xl text-white" data-i18n="map_title">5 States. Ports, Rivers, Hills &amp; Highways.</h2>
-            <p class="mt-3 text-slate-300 text-sm sm:text-base" data-i18n="map_desc">Explore Tamil Nadu and all of South India in interactive 3D. Filter by state or click any major district to inspect active trucks, 24/7 mechanics, and landmarks.</p>
+    <!-- =======================================================================
+         SECTION 2 — INTERACTIVE 3D SOUTH INDIA ATLAS
+         ======================================================================= -->
+    <section id="map-section" class="section section-atlas">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow eyebrow-ocean" data-i18n="map_eyebrow">Interactive 3D South India Atlas</span>
+            <h2 class="section-title" data-i18n="map_title">Explore South India’s States, Terrain &amp; Highways</h2>
+            <p class="section-sub" data-i18n="map_subtitle">
+              Inspect Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana with stylised miniature landmarks, mountain ranges, rivers, ports, and major National Highway freight corridors.
+            </p>
           </div>
-          <!-- 3D Tilt / Flat Toggle -->
-          <button id="mapTiltBtn" onclick="toggleMapTilt()" class="self-start lg:self-end inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-cyanElec/20 to-saffron/20 border border-white/20 text-xs sm:text-sm font-bold text-white hover:border-saffron transition-all">
-            <svg class="w-4 h-4 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-            <span id="mapTiltLabel" data-i18n="map_tilt_flat">Switch to Flat View</span>
+
+          <div class="filter-row">
+            <button type="button" id="tiltToggleBtn" class="btn btn-indigo">
+              <span id="tiltToggleLabel" data-i18n="map_flat_btn">Flat View</span>
+            </button>
+            <div class="zoom-bar">
+              <button type="button" id="mapZoomIn" class="zoom-btn" aria-label="Zoom in">+</button>
+              <span id="zoomReadout" class="zoom-readout">100%</span>
+              <button type="button" id="mapZoomOut" class="zoom-btn" aria-label="Zoom out">&minus;</button>
+              <button type="button" id="mapResetBtn" class="zoom-btn" data-i18n="map_reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- State & Corridor Filters -->
+        <div class="map-toolbar reveal">
+          <div class="filter-row" role="tablist" aria-label="Filter South Indian States">
+            <button type="button" class="state-pill is-active" data-state-filter="all" data-i18n="st_all">All 5 States</button>
+            <button type="button" class="state-pill" data-state-filter="tn"><span class="state-dot" style="background:#E87F3E"></span><span data-i18n="st_tn">Tamil Nadu</span></button>
+            <button type="button" class="state-pill" data-state-filter="kl"><span class="state-dot" style="background:#2E9E5B"></span><span data-i18n="st_kl">Kerala</span></button>
+            <button type="button" class="state-pill" data-state-filter="ka"><span class="state-dot" style="background:#E5B24C"></span><span data-i18n="st_ka">Karnataka</span></button>
+            <button type="button" class="state-pill" data-state-filter="ap"><span class="state-dot" style="background:#1EA0A6"></span><span data-i18n="st_ap">Andhra Pradesh</span></button>
+            <button type="button" class="state-pill" data-state-filter="ts"><span class="state-dot" style="background:#6366A8"></span><span data-i18n="st_ts">Telangana</span></button>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Highlight Freight Corridor">
+            <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--ink-subtle);" data-i18n="map_routes_lbl">Corridors:</span>
+            <button type="button" class="corridor-pill is-active" data-corridor-btn="nh44">NH-44</button>
+            <button type="button" class="corridor-pill" data-corridor-btn="nh48">NH-48</button>
+            <button type="button" class="corridor-pill" data-corridor-btn="nh16">NH-16</button>
+            <button type="button" class="corridor-pill" data-corridor-btn="nh66">NH-66</button>
+            <button type="button" class="corridor-pill" data-corridor-btn="nh544">NH-544</button>
+            <button type="button" class="corridor-pill" data-corridor-btn="nh38">NH-38</button>
+          </div>
+        </div>
+
+        <div class="map-grid">
+          <!-- 3D Perspective Map Stage -->
+          <div id="mapStageBox" class="map-stage-box reveal">
+            <div id="mapViewport" class="map-viewport">
+              <svg id="southIndiaSvg" viewBox="0 0 820 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive 3D miniature map of South India showing Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana with 36 cities, rivers, mountains, and highways">
+                <defs>
+                  <radialGradient id="oceanGrad" cx="50%" cy="48%" r="64%">
+                    <stop offset="0%" stop-color="#145887"/>
+                    <stop offset="56%" stop-color="#0B3960"/>
+                    <stop offset="100%" stop-color="#061D36"/>
+                  </radialGradient>
+                  <filter id="land3dShadow" x="-10%" y="-10%" width="125%" height="125%">
+                    <feDropShadow dx="0" dy="12" stdDeviation="5" flood-color="#020B17" flood-opacity="0.68"/>
+                  </filter>
+                  <linearGradient id="ghatGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2D6A4F"/>
+                    <stop offset="100%" stop-color="#1B4332"/>
+                  </linearGradient>
+                  <linearGradient id="eastGhatGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#52796F"/>
+                    <stop offset="100%" stop-color="#2F3E46"/>
+                  </linearGradient>
+                </defs>
+
+                <rect width="820" height="900" fill="url(#oceanGrad)"/>
+
+                <g class="sea-wave" stroke="#7DD3FC" stroke-width="1.5" fill="none" opacity="0.28">
+                  <path d="M 38 340 Q 64 330 90 340 T 142 340"/>
+                  <path d="M 48 560 Q 74 550 100 560 T 152 560"/>
+                  <path d="M 620 330 Q 646 320 672 330 T 724 330"/>
+                  <path d="M 595 570 Q 621 560 647 570 T 699 570"/>
+                  <path d="M 285 858 Q 320 848 355 858 T 425 858"/>
+                </g>
+
+                <text x="64" y="500" fill="#BAE6FD" opacity="0.45" font-family="Outfit, sans-serif" font-size="14" font-weight="800" letter-spacing="5" transform="rotate(-76 64 500)">ARABIAN SEA</text>
+                <text x="720" y="485" fill="#BAE6FD" opacity="0.45" font-family="Outfit, sans-serif" font-size="14" font-weight="800" letter-spacing="5" transform="rotate(-68 720 485)">BAY OF BENGAL</text>
+                <text x="365" y="882" text-anchor="middle" fill="#BAE6FD" opacity="0.5" font-family="Outfit, sans-serif" font-size="13" font-weight="800" letter-spacing="6">INDIAN OCEAN</text>
+
+                <!-- Compass Rose -->
+                <g transform="translate(744, 76)" opacity="0.78">
+                  <circle r="24" fill="#061D36" stroke="#7DD3FC" stroke-width="1.2"/>
+                  <path d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4 Z" fill="#F2B705"/>
+                  <text x="0" y="-28" text-anchor="middle" fill="#FEF3C7" font-size="10" font-weight="800">N</text>
+                </g>
+
+                <!-- Dynamically projected geographic layers -->
+                <g id="statesLayer"></g>
+                <g id="geoLayer"></g>
+                <g id="corridorsLayer"></g>
+
+                <path id="activeCorridorGlow" d="" fill="none" stroke="#F2B705" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" class="corridor-flow"/>
+                <g id="mapMovingTruck">
+                  <rect x="-8" y="-5" width="13" height="10" rx="2" fill="#0A1324" stroke="#FFFFFF" stroke-width="1.3"/>
+                  <rect x="4" y="-4" width="6" height="8" rx="1.5" fill="#E85D1A" stroke="#FFFFFF" stroke-width="1"/>
+                  <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
+                    <mpath id="truckMpath" href="#path-nh44"/>
+                  </animateMotion>
+                </g>
+
+                <g id="landmarksLayer"></g>
+                <g id="citiesLayer"></g>
+              </svg>
+            </div>
+
+            <div class="map-footer-chips">
+              <span class="map-chip" data-i18n="map_hint">Click any city to inspect terrain &amp; highways • Zoom in to see all 36 hubs</span>
+              <span class="map-chip map-chip-amber" data-i18n="map_geo_note">Illustrative Geographic Atlas</span>
+            </div>
+          </div>
+
+          <!-- Location Information Panel -->
+          <div class="reveal">
+            <div id="locationInfoCard" class="card loc-panel">
+              <div class="loc-panel-top">
+                <span id="locStatePill" class="loc-state-pill">Tamil Nadu</span>
+                <span id="locHighways" class="nh-badge">NH-38 / NH-138</span>
+              </div>
+
+              <h3 id="locName" class="loc-name">Thoothukudi</h3>
+              <p id="locIdentity" class="loc-identity">Deepwater Port &amp; Industrial Coast</p>
+              <p id="locSummary" class="loc-summary"></p>
+
+              <div class="loc-meta">
+                <div class="loc-meta-row">
+                  <span class="loc-meta-label" data-i18n="loc_terrain_lbl">Terrain &amp; Geography:</span>
+                  <span id="locTerrain" class="loc-meta-val"></span>
+                </div>
+                <div class="loc-meta-row">
+                  <span class="loc-meta-label" data-i18n="loc_hubs_lbl">Ports &amp; Logistics Hubs:</span>
+                  <span id="locHubs" class="loc-meta-val"></span>
+                </div>
+                <div class="loc-meta-row">
+                  <span class="loc-meta-label" data-i18n="loc_landmark_lbl">Miniature Landmark:</span>
+                  <span id="locLandmark" class="loc-meta-val"></span>
+                </div>
+              </div>
+
+              <div class="city-chips-wrap">
+                <p class="city-chips-label" data-i18n="loc_quick_select">Quick-select cities in view:</p>
+                <div id="cityQuickChips" class="city-chips-list"></div>
+              </div>
+            </div>
+
+            <div class="geo-disclaimer">
+              <svg width="20" height="20" fill="none" stroke="var(--ocean)" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0; margin-top:2px;" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/>
+              </svg>
+              <span data-i18n="map_disclaimer">This interactive atlas uses geographically grounded state outlines and city coordinates for illustrative reference only.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3 — CONNECTION JOURNEY + KANYAKUMARI-TO-CHENNAI PANORAMA
+         ======================================================================= -->
+    <section id="ecosystem" class="section section-cream">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow eyebrow-saffron" data-i18n="flow_badge">Illustrative Workflow</span>
+            <h2 class="section-title" data-i18n="flow_title">How NammaDrivers Connects Everyone</h2>
+          </div>
+          <button type="button" id="playFlowBtn" class="btn btn-indigo">
+            <svg width="15" height="15" fill="var(--turmeric)" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span id="playFlowLabel" data-i18n="flow_play">Play Flow</span>
           </button>
         </div>
 
-        <!-- State Filter Tabs -->
-        <div class="flex flex-wrap gap-2 mb-8 reveal">
-          <button onclick="filterState('all')" id="st-all" class="state-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-saffron text-plumDeep transition-all" data-i18n="st_all">All South India</button>
-          <button onclick="filterState('tn')" id="st-tn" class="state-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-amber-300 border border-saffron/30 hover:bg-saffron/20 transition-all">Tamil Nadu</button>
-          <button onclick="filterState('kl')" id="st-kl" class="state-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-emeraldHw border border-emeraldHw/30 hover:bg-emeraldHw/20 transition-all">Kerala</button>
-          <button onclick="filterState('ka')" id="st-ka" class="state-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-purple-300 border border-purple-400/30 hover:bg-purple-500/20 transition-all">Karnataka</button>
-          <button onclick="filterState('ap')" id="st-ap" class="state-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-cyanElec border border-cyanElec/30 hover:bg-cyanElec/20 transition-all">Andhra Pradesh</button>
-          <button onclick="filterState('ts')" id="st-ts" class="state-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-coral border border-coral/30 hover:bg-coral/20 transition-all">Telangana</button>
+        <div class="card flow-box reveal">
+          <div class="flow-track-stage">
+            <svg viewBox="0 0 900 88" width="100%" height="76" fill="none" aria-hidden="true">
+              <rect y="54" width="900" height="24" rx="4" fill="#1E293B"/>
+              <line x1="16" y1="66" x2="884" y2="66" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="18 14" opacity="0.7"/>
+              <circle cx="90" cy="66" r="8" fill="#F97316"/>
+              <circle cx="270" cy="66" r="8" fill="#F2B705"/>
+              <circle cx="450" cy="66" r="8" fill="#38BDF8"/>
+              <circle cx="630" cy="66" r="8" fill="#10B981"/>
+              <circle cx="810" cy="66" r="8" fill="#E85D1A"/>
+              <g id="flowTruckSprite" style="transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(52, 14)">
+                <rect x="0" y="6" width="54" height="28" rx="4" fill="#FAF6EE" stroke="#F2B705" stroke-width="2"/>
+                <rect x="6" y="13" width="42" height="5" rx="2" fill="#0A1324"/>
+                <path d="M55 12 H72 L78 20 V34 H55 Z" fill="#E85D1A"/>
+                <rect x="60" y="15" width="11" height="8" rx="1.5" fill="#BAE6FD"/>
+                <circle cx="14" cy="36" r="6" fill="#0F172A" stroke="#E2E8F0" stroke-width="2"/>
+                <circle cx="44" cy="36" r="6" fill="#0F172A" stroke="#E2E8F0" stroke-width="2"/>
+                <circle cx="68" cy="36" r="6" fill="#0F172A" stroke="#E2E8F0" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flow-steps-grid" role="tablist" aria-label="NammaDrivers Connection Steps">
+            <button type="button" class="flow-card is-active" data-flow-step="0" role="tab" aria-selected="true">
+              <span class="flow-num">01</span>
+              <h3 data-i18n="fl_1_t">Truck Owner</h3>
+              <p data-i18n="fl_1_d">Prepares vehicle details and dispatch requirements on Windows or mobile.</p>
+            </button>
+            <button type="button" class="flow-card" data-flow-step="1" role="tab" aria-selected="false">
+              <span class="flow-num">02</span>
+              <h3 data-i18n="fl_2_t">Posts a Trip</h3>
+              <p data-i18n="fl_2_d">Shares route, vehicle type, schedule, and clear trip expectations.</p>
+            </button>
+            <button type="button" class="flow-card" data-flow-step="2" role="tab" aria-selected="false">
+              <span class="flow-num">03</span>
+              <h3 data-i18n="fl_3_t">Driver Connects</h3>
+              <p data-i18n="fl_3_d">Driver reviews trip details and connects directly with the fleet owner.</p>
+            </button>
+            <button type="button" class="flow-card" data-flow-step="3" role="tab" aria-selected="false">
+              <span class="flow-num">04</span>
+              <h3 data-i18n="fl_4_t">Journey Begins</h3>
+              <p data-i18n="fl_4_d">Transport gets underway smoothly along Tamil Nadu &amp; South India highways.</p>
+            </button>
+            <button type="button" class="flow-card" data-flow-step="4" role="tab" aria-selected="false">
+              <span class="flow-num">05</span>
+              <h3 data-i18n="fl_5_t">Mechanic Support</h3>
+              <p data-i18n="fl_5_d">If a roadside issue happens, nearby highway mechanics can be reached quickly.</p>
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- HUGE 3D PERSPECTIVE SOUTH INDIA SVG MAP -->
-          <div class="lg:col-span-8 bento-card rounded-3xl p-3 sm:p-5 map-3d-stage overflow-hidden reveal">
-            <div id="mapBoard" class="map-3d-board tilted">
-              <svg viewBox="0 0 760 840" class="w-full h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="seaBg" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#07162e"/>
-                    <stop offset="50%" stop-color="#0a2540"/>
-                    <stop offset="100%" stop-color="#061224"/>
-                  </linearGradient>
-                  <filter id="extrudeShadow" x="-10%" y="-10%" width="130%" height="130%">
-                    <feDropShadow dx="0" dy="14" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
-                  </filter>
-                </defs>
+        <!-- Kanyakumari-to-Chennai 5-Stop Interactive Panorama -->
+        <div class="card panorama-card reveal">
+          <div class="panorama-top">
+            <div>
+              <span class="eyebrow eyebrow-palm" data-i18n="jrn_badge">Illustrative South Indian Journey</span>
+              <h3 data-i18n="jrn_title">Kanyakumari to Chennai Highway Panorama</h3>
+            </div>
+            <div class="panorama-stops">
+              <button type="button" class="stop-pill is-active" data-journey-stop="0" data-i18n="jrn_b0">1. Kanyakumari</button>
+              <button type="button" class="stop-pill" data-journey-stop="1" data-i18n="jrn_b1">2. Madurai</button>
+              <button type="button" class="stop-pill" data-journey-stop="2" data-i18n="jrn_b2">3. Trichy Bridge</button>
+              <button type="button" class="stop-pill" data-journey-stop="3" data-i18n="jrn_b3">4. Salem Junction</button>
+              <button type="button" class="stop-pill" data-journey-stop="4" data-i18n="jrn_b4">5. Chennai Port</button>
+            </div>
+          </div>
 
-                <!-- Ocean Backdrop -->
-                <rect width="760" height="840" rx="24" fill="url(#seaBg)"/>
+          <div class="panorama-stage">
+            <svg viewBox="0 0 960 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative Kanyakumari to Chennai highway panorama">
+              <defs>
+                <linearGradient id="jrnSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="jSkyTop" offset="0%" stop-color="#1A3459"/>
+                  <stop id="jSkyBot" offset="100%" stop-color="#F28B30"/>
+                </linearGradient>
+              </defs>
+              <rect width="960" height="190" fill="url(#jrnSky)"/>
+              <circle id="jSunOrb" cx="160" cy="78" r="28" fill="#FEF08A" opacity="0.92"/>
 
-                <!-- Animated Ocean Waves & Labels -->
-                <g class="ocean-wave" opacity="0.28" stroke="#38bdf8" stroke-width="1.8" fill="none">
-                  <path d="M 30 340 Q 55 330 80 340 T 130 340"/>
-                  <path d="M 45 520 Q 70 510 95 520 T 145 520"/>
-                  <path d="M 590 300 Q 615 290 640 300 T 690 300"/>
-                  <path d="M 575 560 Q 600 550 625 560 T 675 560"/>
-                  <path d="M 280 795 Q 310 785 340 795 T 400 795"/>
-                </g>
-                <text x="68" y="455" fill="#38bdf8" opacity="0.32" font-family="Outfit, sans-serif" font-size="14" font-weight="900" letter-spacing="4" transform="rotate(-76 68 455)">ARABIAN SEA</text>
-                <text x="678" y="430" fill="#38bdf8" opacity="0.32" font-family="Outfit, sans-serif" font-size="14" font-weight="900" letter-spacing="4" transform="rotate(-68 678 430)">BAY OF BENGAL</text>
-                <text x="360" y="822" text-anchor="middle" fill="#38bdf8" opacity="0.35" font-family="Outfit, sans-serif" font-size="13" font-weight="900" letter-spacing="5">INDIAN OCEAN</text>
+              <!-- Stop 0: Kanyakumari Coast & Windmills -->
+              <g id="jScene0">
+                <rect y="148" width="960" height="44" fill="#0369A1"/>
+                <path d="M50 156 Q90 132 135 156 Z" fill="#7C2D12"/>
+                <rect x="78" y="130" width="24" height="14" fill="#FEF3C7"/>
+                <path d="M82 130 Q90 118 98 130 Z" fill="#E85D1A"/>
+                <path d="M680 165 V95 M680 95 L660 80 M680 95 L702 84 M680 95 L680 120" stroke="#FFFFFF" stroke-width="3"/>
+                <path d="M770 165 V105 M770 105 L754 92 M770 105 L788 96" stroke="#FFFFFF" stroke-width="2.5"/>
+              </g>
+              <!-- Stop 1: Madurai Plains & Gopuram -->
+              <g id="jScene1" style="display:none">
+                <path d="M0 190 L220 125 L430 165 L680 120 L960 170 V190 Z" fill="#1E293B" opacity="0.65"/>
+                <path d="M430 186 L444 105 L468 105 L482 186 Z" fill="#F2B705" stroke="#7C2D12" stroke-width="2"/>
+                <path d="M498 186 L510 118 L530 118 L542 186 Z" fill="#FDE68A" stroke="#7C2D12" stroke-width="2"/>
+                <rect y="170" width="960" height="22" fill="#137A4D"/>
+              </g>
+              <!-- Stop 2: Trichy Kaveri River Bridge -->
+              <g id="jScene2" style="display:none">
+                <path d="M120 185 Q185 88 265 185 Z" fill="#57534E"/>
+                <rect x="176" y="108" width="18" height="22" fill="#FEF3C7"/>
+                <rect y="160" width="960" height="32" fill="#0B7FAB"/>
+                <path d="M0 186 Q60 156 120 186 Q180 156 240 186 Q300 156 360 186 Q420 156 480 186 Q540 156 600 186 Q660 156 720 186 Q780 156 840 186 Q900 156 960 186" stroke="#E2E8F0" stroke-width="4" fill="none"/>
+              </g>
+              <!-- Stop 3: Salem Four-Way Hills & Flyover -->
+              <g id="jScene3" style="display:none">
+                <path d="M0 190 L180 105 L380 175 L580 95 L790 165 L960 115 V190 Z" fill="#1B4332" opacity="0.8"/>
+                <rect x="280" y="148" width="400" height="10" fill="#CBD5E1"/>
+                <rect x="340" y="158" width="14" height="30" fill="#94A3B8"/>
+                <rect x="590" y="158" width="14" height="30" fill="#94A3B8"/>
+              </g>
+              <!-- Stop 4: Chennai Port Cranes & Skyline -->
+              <g id="jScene4" style="display:none">
+                <rect x="520" y="96" width="38" height="90" fill="#1E293B"/>
+                <rect x="570" y="74" width="46" height="112" fill="#334155"/>
+                <path d="M710 186 V92 L785 72 M745 186 V85" stroke="#F97316" stroke-width="5" fill="none"/>
+                <rect x="660" y="162" width="36" height="22" fill="#0EA5E9"/>
+                <rect x="702" y="162" width="36" height="22" fill="#E85D1A"/>
+              </g>
 
-                <!-- =========================================
-                     3D EXTRUDED 5 SOUTH INDIAN STATES
-                     ========================================= -->
-                <!-- 1. TELANGANA (Warm Rose/Crimson #ff4d6d) -->
-                <g id="shape-ts" class="state-shape" filter="url(#extrudeShadow)">
-                  <path d="M 308 82 L 426 62 L 486 112 L 494 188 L 434 226 L 352 248 L 296 202 L 288 134 Z" transform="translate(0,12)" fill="#881337"/>
-                  <path d="M 308 82 L 426 62 L 486 112 L 494 188 L 434 226 L 352 248 L 296 202 L 288 134 Z" fill="#ff4d6d" fill-opacity="0.88" stroke="#ffe4e6" stroke-width="2.2" stroke-linejoin="round"/>
-                </g>
+              <rect y="188" width="960" height="62" fill="#1E293B"/>
+              <line x1="0" y1="218" x2="960" y2="218" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="26 18" opacity="0.75"/>
+              <g id="jrnTruck" style="transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(90, 152)">
+                <rect x="0" y="6" width="92" height="40" rx="5" fill="#0A1324" stroke="#F2B705" stroke-width="2.2"/>
+                <text x="46" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, sans-serif" font-weight="800" font-size="10">NAMMA DRIVERS</text>
+                <path d="M94 14 H118 L128 26 V46 H94 Z" fill="#E85D1A"/>
+                <rect x="102" y="18" width="16" height="11" rx="2" fill="#BAE6FD"/>
+                <circle cx="22" cy="48" r="9" fill="#0F172A" stroke="#E2E8F0" stroke-width="2.5"/>
+                <circle cx="72" cy="48" r="9" fill="#0F172A" stroke="#E2E8F0" stroke-width="2.5"/>
+                <circle cx="112" cy="48" r="9" fill="#0F172A" stroke="#E2E8F0" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
 
-                <!-- 2. ANDHRA PRADESH (Bright Teal/Cyan #00c2ff) -->
-                <g id="shape-ap" class="state-shape" filter="url(#extrudeShadow)">
-                  <path d="M 494 188 L 575 112 L 664 134 L 622 206 L 548 274 L 516 346 L 492 404 L 444 416 L 382 372 L 348 312 L 352 248 L 434 226 Z" transform="translate(0,12)" fill="#0c4a6e"/>
-                  <path d="M 494 188 L 575 112 L 664 134 L 622 206 L 548 274 L 516 346 L 492 404 L 444 416 L 382 372 L 348 312 L 352 248 L 434 226 Z" fill="#00c2ff" fill-opacity="0.82" stroke="#e0f2fe" stroke-width="2.2" stroke-linejoin="round"/>
-                </g>
+          <div class="panorama-bottom">
+            <div>
+              <h4 id="jrnStopTitle">Stop 1: Kanyakumari Coastal Sunrise</h4>
+              <p id="jrnStopDesc"></p>
+            </div>
+            <div class="scrubber-wrap">
+              <label for="journeySlider" data-i18n="jrn_scrub_lbl">Slide along NH-44 / NH-38</label>
+              <input id="journeySlider" type="range" min="0" max="4" step="1" value="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <!-- 3. KARNATAKA (Royal Indigo/Purple #7c3aed) -->
-                <g id="shape-ka" class="state-shape" filter="url(#extrudeShadow)">
-                  <path d="M 288 134 L 296 202 L 352 248 L 348 312 L 382 372 L 372 446 L 316 492 L 242 504 L 194 468 L 164 388 L 154 294 L 196 202 L 244 156 Z" transform="translate(0,12)" fill="#3b0764"/>
-                  <path d="M 288 134 L 296 202 L 352 248 L 348 312 L 382 372 L 372 446 L 316 492 L 242 504 L 194 468 L 164 388 L 154 294 L 196 202 L 244 156 Z" fill="#7c3aed" fill-opacity="0.86" stroke="#ede9fe" stroke-width="2.2" stroke-linejoin="round"/>
-                </g>
+    <!-- =======================================================================
+         SECTION 4 — HIGHWAY SOS BREAKDOWN DEMONSTRATION (ILLUSTRATIVE)
+         ======================================================================= -->
+    <section id="sos-demo" class="section section-night">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow eyebrow-amber-dark" data-i18n="sos_badge">Illustrative Breakdown Assistance Demonstration</span>
+            <h2 class="section-title" data-i18n="sos_title">When a Breakdown Happens on the Highway</h2>
+            <p class="section-sub" data-i18n="sos_sub">
+              Step through an illustrative scenario showing how NammaDrivers is designed to help a driver request nearby roadside mechanic assistance clearly and calmly.
+            </p>
+          </div>
+          <button type="button" id="sosPlayBtn" class="btn btn-primary">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span id="sosPlayLabel" data-i18n="sos_play">Auto Play Scenario</span>
+          </button>
+        </div>
 
-                <!-- 4. KERALA (Lush Emerald Green #00d68f) -->
-                <g id="shape-kl" class="state-shape" filter="url(#extrudeShadow)">
-                  <path d="M 194 468 L 242 504 L 278 558 L 296 632 L 324 718 L 306 762 L 266 728 L 236 654 L 208 574 L 182 512 Z" transform="translate(0,12)" fill="#064e3b"/>
-                  <path d="M 194 468 L 242 504 L 278 558 L 296 632 L 324 718 L 306 762 L 266 728 L 236 654 L 208 574 L 182 512 Z" fill="#00d68f" fill-opacity="0.86" stroke="#d1fae5" stroke-width="2.2" stroke-linejoin="round"/>
-                </g>
+        <div class="sos-grid reveal">
+          <div class="sos-theatre">
+            <svg viewBox="0 0 680 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative highway breakdown assistance animation">
+              <rect width="680" height="225" fill="#0D1C38"/>
+              <circle cx="84" cy="46" r="1.5" fill="#FEF08A"/>
+              <circle cx="210" cy="34" r="1.5" fill="#FFFFFF"/>
+              <circle cx="460" cy="52" r="1.8" fill="#BAE6FD"/>
+              <circle cx="600" cy="36" r="1.5" fill="#FFFFFF"/>
+              <path d="M0 225 L110 155 L250 200 L420 145 L580 198 L680 165 V225 Z" fill="#172A4D"/>
+              <rect y="222" width="680" height="118" fill="#1F2937"/>
+              <line x1="0" y1="262" x2="680" y2="262" stroke="#F2B705" stroke-width="3"/>
+              <line x1="0" y1="305" x2="680" y2="305" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="24 18" opacity="0.6"/>
 
-                <!-- 5. TAMIL NADU (Flagship Vibrant Saffron/Gold #ff9f1c) -->
-                <g id="shape-tn" class="state-shape" filter="url(#extrudeShadow)">
-                  <path d="M 444 416 L 492 404 L 508 456 L 494 522 L 498 582 L 458 634 L 434 686 L 386 738 L 336 778 L 306 762 L 324 718 L 296 632 L 278 558 L 316 492 L 372 446 Z" transform="translate(0,12)" fill="#92400e"/>
-                  <path d="M 444 416 L 492 404 L 508 456 L 494 522 L 498 582 L 458 634 L 434 686 L 386 738 L 336 778 L 306 762 L 324 718 L 296 632 L 278 558 L 316 492 L 372 446 Z" fill="#ff9f1c" fill-opacity="0.94" stroke="#fef3c7" stroke-width="2.8" stroke-linejoin="round"/>
-                </g>
+              <g transform="translate(88, 154)">
+                <rect x="0" y="10" width="128" height="58" rx="6" fill="#0A1324" stroke="#F2B705" stroke-width="2.5"/>
+                <text x="64" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, sans-serif" font-weight="800" font-size="11">NAMMA DRIVERS</text>
+                <path d="M130 22 H164 L176 38 V68 H130 Z" fill="#E85D1A"/>
+                <rect x="140" y="28" width="20" height="14" rx="2" fill="#BAE6FD"/>
+                <circle cx="28" cy="70" r="12" fill="#0F172A" stroke="#CBD5E1" stroke-width="3"/>
+                <circle cx="102" cy="70" r="12" fill="#0F172A" stroke="#CBD5E1" stroke-width="3"/>
+                <circle cx="156" cy="70" r="12" fill="#0F172A" stroke="#CBD5E1" stroke-width="3"/>
+                <circle cx="174" cy="58" r="6" fill="#FACC15" class="anim-hazard"/>
+                <circle cx="2" cy="58" r="6" fill="#FACC15" class="anim-hazard"/>
+              </g>
 
-                <!-- =========================================
-                     MAJOR RIVERS (GODAVARI, KRISHNA, KAVERI, VAIGAI)
-                     ========================================= -->
-                <g fill="none" stroke="#38bdf8" stroke-linecap="round" opacity="0.78">
-                  <!-- Godavari -->
-                  <path d="M 320 118 Q 415 128 548 188" stroke-width="2.6"/>
-                  <!-- Krishna -->
-                  <path d="M 228 212 Q 355 245 524 268" stroke-width="2.6"/>
-                  <!-- Kaveri -->
-                  <path d="M 224 468 Q 312 496 392 552 T 492 572" stroke-width="2.8"/>
-                  <!-- Vaigai -->
-                  <path d="M 326 644 Q 378 652 436 672" stroke-width="2.2"/>
-                </g>
+              <g id="sosSignalRings" opacity="0" style="transition: opacity 0.4s;">
+                <circle cx="248" cy="175" r="24" stroke="#38BDF8" stroke-width="2" fill="none" class="pin-ripple"/>
+                <circle cx="248" cy="175" r="42" stroke="#F2B705" stroke-width="1.8" fill="none" class="pin-ripple"/>
+                <rect x="192" y="84" width="268" height="44" rx="12" fill="#13223D" stroke="#38BDF8" stroke-width="1.6"/>
+                <text id="sosBubbleTxt" x="326" y="111" text-anchor="middle" fill="#E0F2FE" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">Assistance Request Sent</text>
+              </g>
 
-                <!-- =========================================
-                     GLOWING NATIONAL HIGHWAY CORRIDORS + MOVING TRUCKS
-                     ========================================= -->
-                <!-- NH-44: Hyderabad -> Bengaluru -> Salem -> Madurai -> Kanyakumari -->
-                <path id="nh44-path" d="M 368 172 L 338 426 L 386 522 L 386 646 L 336 766" stroke="#ffffff" stroke-width="3.2" class="route-flow" fill="none"/>
-                <!-- NH-48: Bengaluru -> Chennai -->
-                <path id="nh48-path" d="M 338 426 L 486 436" stroke="#fef08a" stroke-width="3" class="route-flow" fill="none"/>
-                <!-- NH-16: Visakhapatnam -> Vijayawada -> Chennai -->
-                <path id="nh16-path" d="M 612 178 L 518 268 L 486 436" stroke="#e0f2fe" stroke-width="2.8" class="route-flow" fill="none"/>
-                <!-- NH-66: Mangaluru -> Kozhikode -> Kochi -> Thiruvananthapuram -->
-                <path id="nh66-path" d="M 192 434 L 222 548 L 254 636 L 298 738" stroke="#a7f3d0" stroke-width="2.8" class="route-flow" fill="none"/>
-                <!-- TN Port & Inner Grid: Chennai -> Trichy -> Madurai -> Thoothukudi -->
-                <path id="nh38-path" d="M 486 436 L 414 568 L 386 646 L 414 714" stroke="#0e0b1a" stroke-width="2.6" stroke-dasharray="5 5" fill="none"/>
+              <g id="sosMechVan" style="transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(600, 178)">
+                <rect x="0" y="12" width="96" height="40" rx="8" fill="#F8FAFC"/>
+                <rect x="0" y="28" width="96" height="14" fill="#10B981"/>
+                <rect x="8" y="16" width="22" height="12" rx="2" fill="#0A1324"/>
+                <rect x="34" y="4" width="20" height="7" rx="3" fill="#F2B705" class="anim-hazard"/>
+                <circle cx="22" cy="54" r="10" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.5"/>
+                <circle cx="76" cy="54" r="10" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.5"/>
+                <text x="62" y="39" text-anchor="middle" fill="#0A1324" font-family="Outfit, sans-serif" font-weight="900" font-size="9">MECHANIC</text>
+              </g>
+            </svg>
+          </div>
 
-                <!-- Moving Truck Indicators -->
-                <circle r="5" fill="#fde047" stroke="#0e0b1a" stroke-width="1.5"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#nh44-path"/></animateMotion></circle>
-                <circle r="4.5" fill="#00c2ff" stroke="#0e0b1a" stroke-width="1.5"><animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#nh16-path"/></animateMotion></circle>
-                <circle r="4.5" fill="#00d68f" stroke="#0e0b1a" stroke-width="1.5"><animateMotion dur="4.6s" repeatCount="indefinite"><mpath href="#nh66-path"/></animateMotion></circle>
+          <div class="sos-steps">
+            <button type="button" class="sos-step-btn is-active" data-sos-stage="0">
+              <span class="sos-num">1</span>
+              <span>
+                <h3 data-i18n="sos_1_t">Truck Stops Safely on Shoulder</h3>
+                <p data-i18n="sos_1_d">Driver pulls off the lane safely and activates hazard lights.</p>
+              </span>
+            </button>
+            <button type="button" class="sos-step-btn" data-sos-stage="1">
+              <span class="sos-num">2</span>
+              <span>
+                <h3 data-i18n="sos_2_t">Driver Requests Mechanic Help</h3>
+                <p data-i18n="sos_2_d">Selects the issue category and shares highway location from the app.</p>
+              </span>
+            </button>
+            <button type="button" class="sos-step-btn" data-sos-stage="2">
+              <span class="sos-num">3</span>
+              <span>
+                <h3 data-i18n="sos_3_t">Nearby Mechanic Options Appear</h3>
+                <p data-i18n="sos_3_d">Available highway workshops and service specialties are shown clearly.</p>
+              </span>
+            </button>
+            <button type="button" class="sos-step-btn" data-sos-stage="3">
+              <span class="sos-num">4</span>
+              <span>
+                <h3 data-i18n="sos_4_t">Mechanic Accepts &amp; Coordinates</h3>
+                <p data-i18n="sos_4_d">Workshop confirms the request and communicates directly with the driver.</p>
+              </span>
+            </button>
+            <button type="button" class="sos-step-btn" data-sos-stage="4">
+              <span class="sos-num">5</span>
+              <span>
+                <h3 data-i18n="sos_5_t">Roadside Assistance Arrives</h3>
+                <p data-i18n="sos_5_d">Service van reaches the truck on the shoulder to get wheels rolling again.</p>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <!-- =========================================
-                     3D MINIATURE HILL STATIONS (OOTY, KODAIKANAL, MUNNAR, COORG)
-                     ========================================= -->
-                <!-- Coorg -->
-                <g transform="translate(226,464)" opacity="0.95">
-                  <path d="M -9 6 L -2 -7 L 5 6 Z M 1 6 L 6 -3 L 11 6 Z" fill="#d1fae5" stroke="#065f46" stroke-width="1.2"/>
-                  <text x="0" y="15" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="700">Coorg</text>
-                </g>
-                <!-- Ooty (Nilgiris) -->
-                <g transform="translate(284,524)" opacity="0.95">
-                  <path d="M -10 6 L -2 -8 L 6 6 Z M 2 6 L 7 -4 L 12 6 Z" fill="#fef3c7" stroke="#92400e" stroke-width="1.2"/>
-                  <text x="0" y="15" text-anchor="middle" fill="#fef3c7" font-size="8.5" font-weight="800">Ooty</text>
-                </g>
-                <!-- Munnar -->
-                <g transform="translate(292,626)" opacity="0.95">
-                  <path d="M -9 6 L -2 -7 L 5 6 Z" fill="#a7f3d0" stroke="#065f46" stroke-width="1.2"/>
-                  <text x="-14" y="4" text-anchor="end" fill="#d1fae5" font-size="8.5" font-weight="700">Munnar</text>
-                </g>
-                <!-- Kodaikanal -->
-                <g transform="translate(338,618)" opacity="0.95">
-                  <path d="M -9 6 L -2 -7 L 5 6 Z" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
-                  <text x="0" y="15" text-anchor="middle" fill="#fef08a" font-size="8.5" font-weight="800">Kodaikanal</text>
-                </g>
+    <!-- =======================================================================
+         SECTION 5 — ROLES, ROADSIDE TEA-STOP SCENARIOS & VEHICLE SHOWCASE
+         ======================================================================= -->
+    <section id="roles" class="section section-sand">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow eyebrow-palm" data-i18n="roles_eyebrow">Designed For Every Role</span>
+          <h2 class="section-title" data-i18n="roles_title">Tailored Workflows for the Road</h2>
+        </div>
 
-                <!-- =========================================
-                     CLICKABLE DISTRICTS & MINIATURE PORTS ACROSS ALL 5 STATES
-                     ========================================= -->
-                <!-- TAMIL NADU (8 Districts) -->
-                <!-- Chennai + Port Crane -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('chennai')" transform="translate(486,436)">
-                  <circle r="15" fill="#ffffff" opacity="0.28" class="hub-pulse"/>
-                  <circle r="9" fill="#0e0b1a" stroke="#ff9f1c" stroke-width="2.5"/>
-                  <path d="M 10 -8 L 16 -12 M 12 2 V -9" stroke="#38bdf8" stroke-width="2"/>
-                  <text x="16" y="4" fill="#ffffff" font-family="Outfit, sans-serif" font-size="12" font-weight="900">Chennai ⚓</text>
-                </g>
-                <!-- Salem -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('salem')" transform="translate(386,522)">
-                  <circle r="8" fill="#0e0b1a" stroke="#fef3c7" stroke-width="2.2"/>
-                  <text x="12" y="4" fill="#ffffff" font-family="Outfit, sans-serif" font-size="11" font-weight="800">Salem</text>
-                </g>
-                <!-- Coimbatore -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('coimbatore')" transform="translate(314,562)">
-                  <circle r="8.5" fill="#0e0b1a" stroke="#fef3c7" stroke-width="2.2"/>
-                  <text x="-12" y="4" text-anchor="end" fill="#ffffff" font-family="Outfit, sans-serif" font-size="11" font-weight="800">Coimbatore</text>
-                </g>
-                <!-- Trichy -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('trichy')" transform="translate(414,568)">
-                  <circle r="8" fill="#0e0b1a" stroke="#fef3c7" stroke-width="2.2"/>
-                  <text x="12" y="4" fill="#ffffff" font-family="Outfit, sans-serif" font-size="11" font-weight="800">Trichy</text>
-                </g>
-                <!-- Madurai -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('madurai')" transform="translate(386,646)">
-                  <circle r="13" fill="#ffffff" opacity="0.25" class="hub-pulse"/>
-                  <circle r="8.5" fill="#0e0b1a" stroke="#fef08a" stroke-width="2.4"/>
-                  <text x="-12" y="4" text-anchor="end" fill="#ffffff" font-family="Outfit, sans-serif" font-size="11.5" font-weight="900">Madurai</text>
-                </g>
-                <!-- Thoothukudi + Port -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('thoothukudi')" transform="translate(414,714)">
-                  <circle r="15" fill="#00d68f" opacity="0.32" class="hub-pulse"/>
-                  <circle r="9" fill="#0e0b1a" stroke="#00d68f" stroke-width="2.5"/>
-                  <text x="14" y="4" fill="#a7f3d0" font-family="Outfit, sans-serif" font-size="12" font-weight="900">Thoothukudi ⚓</text>
-                </g>
-                <!-- Tirunelveli -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('tirunelveli')" transform="translate(358,718)">
-                  <circle r="7.5" fill="#0e0b1a" stroke="#fef3c7" stroke-width="2"/>
-                  <text x="-11" y="4" text-anchor="end" fill="#ffffff" font-family="Outfit, sans-serif" font-size="10.5" font-weight="800">Tirunelveli</text>
-                </g>
-                <!-- Kanyakumari -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('kanyakumari')" transform="translate(336,766)">
-                  <circle r="8" fill="#0e0b1a" stroke="#fde047" stroke-width="2.2"/>
-                  <text x="12" y="6" fill="#fef08a" font-family="Outfit, sans-serif" font-size="11" font-weight="800">Kanyakumari</text>
-                </g>
+        <div class="role-tabs reveal" role="tablist" aria-label="Select User Role">
+          <button type="button" role="tab" class="role-tab is-active" data-role-tab="driver" aria-selected="true" data-i18n="role_driver">Truck Drivers</button>
+          <button type="button" role="tab" class="role-tab" data-role-tab="owner" aria-selected="false" data-i18n="role_owner">Truck Owners</button>
+          <button type="button" role="tab" class="role-tab" data-role-tab="mechanic" aria-selected="false" data-i18n="role_mechanic">Highway Mechanics</button>
+        </div>
 
-                <!-- KARNATAKA (3 Districts) -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('bengaluru')" transform="translate(338,426)">
-                  <circle r="14" fill="#c4b5fd" opacity="0.3" class="hub-pulse"/>
-                  <circle r="9" fill="#0e0b1a" stroke="#c4b5fd" stroke-width="2.4"/>
-                  <text x="-13" y="-6" text-anchor="end" fill="#ffffff" font-family="Outfit, sans-serif" font-size="12" font-weight="900">Bengaluru</text>
-                </g>
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('mysuru')" transform="translate(274,468)">
-                  <circle r="7.5" fill="#0e0b1a" stroke="#ddd6fe" stroke-width="2"/>
-                  <text x="10" y="4" fill="#ede9fe" font-family="Outfit, sans-serif" font-size="10.5" font-weight="800">Mysuru</text>
-                </g>
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('mangaluru')" transform="translate(192,434)">
-                  <circle r="8" fill="#0e0b1a" stroke="#38bdf8" stroke-width="2.2"/>
-                  <text x="-12" y="4" text-anchor="end" fill="#e0f2fe" font-family="Outfit, sans-serif" font-size="11" font-weight="800">Mangaluru ⚓</text>
-                </g>
+        <div id="roleStage" class="card role-stage reveal"></div>
 
-                <!-- KERALA (3 Districts) -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('kozikode')" transform="translate(222,548)">
-                  <circle r="7.5" fill="#0e0b1a" stroke="#a7f3d0" stroke-width="2"/>
-                  <text x="-12" y="4" text-anchor="end" fill="#d1fae5" font-family="Outfit, sans-serif" font-size="10.5" font-weight="800">Kozhikode</text>
-                </g>
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('kochi')" transform="translate(254,636)">
-                  <circle r="13" fill="#00d68f" opacity="0.3" class="hub-pulse"/>
-                  <circle r="8.5" fill="#0e0b1a" stroke="#38bdf8" stroke-width="2.4"/>
-                  <text x="-13" y="4" text-anchor="end" fill="#ffffff" font-family="Outfit, sans-serif" font-size="11.5" font-weight="900">Kochi ⚓</text>
-                </g>
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('trivandrum')" transform="translate(298,738)">
-                  <circle r="7.5" fill="#0e0b1a" stroke="#a7f3d0" stroke-width="2"/>
-                  <text x="-12" y="4" text-anchor="end" fill="#d1fae5" font-family="Outfit, sans-serif" font-size="10.5" font-weight="800">Trivandrum</text>
-                </g>
+        <!-- Roadside Tea-Stop Illustrative Stories -->
+        <div class="reveal">
+          <div style="margin-bottom:20px;">
+            <span class="eyebrow eyebrow-saffron" data-i18n="story_eyebrow">Roadside Tea-Stop Scenarios (Illustrative)</span>
+            <h3 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 2.1rem);" data-i18n="story_title">How Drivers, Owners &amp; Mechanics Help Each Other</h3>
+          </div>
+          <div class="stories-grid">
+            <article class="card card-hover story-card">
+              <span class="story-tag" data-i18n="st1_tag">Illustrative Scenario • NH-44</span>
+              <h4 data-i18n="st1_t">Clear Trip Details Before Leaving Salem</h4>
+              <p data-i18n="st1_d"></p>
+            </article>
+            <article class="card card-hover story-card">
+              <span class="story-tag" data-i18n="st2_tag">Illustrative Scenario • Night Highway</span>
+              <h4 data-i18n="st2_t">Fast Tyre &amp; Air-Brake Support Near Dindigul</h4>
+              <p data-i18n="st2_d"></p>
+            </article>
+            <article class="card card-hover story-card">
+              <span class="story-tag" data-i18n="st3_tag">Illustrative Scenario • Port Corridor</span>
+              <h4 data-i18n="st3_t">Direct Owner–Driver Coordination for Thoothukudi</h4>
+              <p data-i18n="st3_d"></p>
+            </article>
+          </div>
+        </div>
 
-                <!-- ANDHRA PRADESH (3 Districts) -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('vizag')" transform="translate(612,178)">
-                  <circle r="13" fill="#00c2ff" opacity="0.3" class="hub-pulse"/>
-                  <circle r="8.5" fill="#0e0b1a" stroke="#ffffff" stroke-width="2.4"/>
-                  <text x="13" y="4" fill="#ffffff" font-family="Outfit, sans-serif" font-size="11.5" font-weight="900">Vizag ⚓</text>
-                </g>
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('vijayawada')" transform="translate(518,268)">
-                  <circle r="8" fill="#0e0b1a" stroke="#e0f2fe" stroke-width="2.2"/>
-                  <text x="12" y="4" fill="#ffffff" font-family="Outfit, sans-serif" font-size="11" font-weight="800">Vijayawada</text>
-                </g>
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('tirupati')" transform="translate(446,386)">
-                  <circle r="7.5" fill="#0e0b1a" stroke="#fef08a" stroke-width="2"/>
-                  <text x="-11" y="4" text-anchor="end" fill="#fef3c7" font-family="Outfit, sans-serif" font-size="10.5" font-weight="800">Tirupati</text>
-                </g>
+        <!-- Vehicle Showcase -->
+        <div class="reveal">
+          <div style="margin-bottom:20px;">
+            <span class="eyebrow eyebrow-ocean" data-i18n="veh_eyebrow">South Indian Fleet Types</span>
+            <h3 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 2.1rem);" data-i18n="veh_title">Built for Vehicles Across Every Highway</h3>
+          </div>
+          <div class="vehicles-grid">
+            <div class="card card-hover vehicle-card">
+              <svg viewBox="0 0 220 96" width="100%" height="92" fill="none" aria-hidden="true">
+                <rect x="14" y="18" width="128" height="48" rx="6" fill="#0A1324" stroke="#F2B705" stroke-width="2"/>
+                <rect x="24" y="34" width="108" height="8" rx="3" fill="#E85D1A"/>
+                <path d="M144 26 H184 L198 42 V66 H144 Z" fill="#F97316"/>
+                <rect x="156" y="32" width="22" height="14" rx="2" fill="#BAE6FD"/>
+                <circle cx="44" cy="70" r="12" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+                <circle cx="116" cy="70" r="12" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+                <circle cx="174" cy="70" r="12" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+              </svg>
+              <h4 data-i18n="v1_t">Heavy Goods Lorry</h4>
+              <p data-i18n="v1_d"></p>
+            </div>
+            <div class="card card-hover vehicle-card">
+              <svg viewBox="0 0 220 96" width="100%" height="92" fill="none" aria-hidden="true">
+                <rect x="10" y="18" width="142" height="46" rx="4" fill="#0B7FAB"/>
+                <path d="M28 18 V64 M48 18 V64 M68 18 V64 M88 18 V64 M108 18 V64 M128 18 V64" stroke="#0369A1" stroke-width="2"/>
+                <path d="M156 28 H188 L200 44 V66 H156 Z" fill="#F2B705"/>
+                <rect x="166" y="34" width="18" height="12" rx="2" fill="#0A1324"/>
+                <circle cx="34" cy="70" r="11" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+                <circle cx="62" cy="70" r="11" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+                <circle cx="178" cy="70" r="11" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+              </svg>
+              <h4 data-i18n="v2_t">Port Container Trailer</h4>
+              <p data-i18n="v2_d"></p>
+            </div>
+            <div class="card card-hover vehicle-card">
+              <svg viewBox="0 0 220 96" width="100%" height="92" fill="none" aria-hidden="true">
+                <rect x="34" y="36" width="96" height="28" rx="4" fill="#EFE7D8" stroke="#78350F" stroke-width="2"/>
+                <rect x="44" y="24" width="32" height="14" rx="2" fill="#D97706"/>
+                <rect x="82" y="26" width="36" height="12" rx="2" fill="#B45309"/>
+                <path d="M132 28 H168 L182 44 V64 H132 Z" fill="#137A4D"/>
+                <rect x="142" y="34" width="20" height="12" rx="2" fill="#BAE6FD"/>
+                <circle cx="62" cy="68" r="11" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+                <circle cx="158" cy="68" r="11" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+              </svg>
+              <h4 data-i18n="v3_t">Regional Mini Truck</h4>
+              <p data-i18n="v3_d"></p>
+            </div>
+            <div class="card card-hover vehicle-card">
+              <svg viewBox="0 0 220 96" width="100%" height="92" fill="none" aria-hidden="true">
+                <rect x="36" y="24" width="136" height="42" rx="10" fill="#FFFFFF" stroke="#0A1324" stroke-width="2"/>
+                <rect x="36" y="42" width="136" height="14" fill="#10B981"/>
+                <rect x="128" y="30" width="34" height="14" rx="3" fill="#0A1324"/>
+                <rect x="92" y="16" width="24" height="8" rx="3" fill="#F2B705"/>
+                <circle cx="68" cy="70" r="11" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+                <circle cx="146" cy="70" r="11" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+              </svg>
+              <h4 data-i18n="v4_t">Roadside Mechanic Van</h4>
+              <p data-i18n="v4_d"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <!-- TELANGANA (2 Districts) -->
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('hyderabad')" transform="translate(368,172)">
-                  <circle r="14" fill="#ff4d6d" opacity="0.32" class="hub-pulse"/>
-                  <circle r="9" fill="#0e0b1a" stroke="#ffe4e6" stroke-width="2.4"/>
-                  <text x="-13" y="4" text-anchor="end" fill="#ffffff" font-family="Outfit, sans-serif" font-size="12" font-weight="900">Hyderabad</text>
-                </g>
-                <g class="cursor-pointer district-pin" onclick="selectDistrict('warangal')" transform="translate(432,138)">
-                  <circle r="7.5" fill="#0e0b1a" stroke="#ffe4e6" stroke-width="2"/>
-                  <text x="11" y="4" fill="#ffe4e6" font-family="Outfit, sans-serif" font-size="10.5" font-weight="800">Warangal</text>
-                </g>
+    <!-- =======================================================================
+         SECTION 6 — TRUST & PLATFORM RELIABILITY (HONEST, ZERO FAKE STATS)
+         ======================================================================= -->
+    <section id="trust" class="section section-cream">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow eyebrow-palm" data-i18n="trust_eyebrow">Trust &amp; Transparency</span>
+          <h2 class="section-title" data-i18n="trust_title">Built Around Real Highway Accountability</h2>
+          <p class="section-sub" data-i18n="trust_sub"></p>
+        </div>
+
+        <div class="trust-grid reveal">
+          <article class="card card-hover trust-card">
+            <div class="trust-icon trust-icon-saffron">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
               </svg>
             </div>
-          </div>
+            <h3 data-i18n="tr_drv_t">Driver Profiles &amp; Verification</h3>
+            <ul class="trust-list">
+              <li><span class="trust-check check-saffron">&#10003;</span><span data-i18n="tr_drv_1"></span></li>
+              <li><span class="trust-check check-saffron">&#10003;</span><span data-i18n="tr_drv_2"></span></li>
+              <li><span class="trust-check check-saffron">&#10003;</span><span data-i18n="tr_drv_3"></span></li>
+              <li><span class="trust-check check-saffron">&#10003;</span><span data-i18n="tr_drv_4"></span></li>
+            </ul>
+          </article>
 
-          <!-- LIVE DISTRICT INTELLIGENCE CARD + COUNTERS -->
-          <div class="lg:col-span-4 space-y-5 reveal">
-            <div id="districtCard" class="bento-card rounded-3xl p-6 border-saffron/40 panel-fade">
-              <div class="flex items-center justify-between gap-2">
-                <span id="distStateBadge" class="px-3 py-1 rounded-full bg-saffron/20 text-saffron text-xs font-extrabold uppercase">Tamil Nadu</span>
-                <span id="distHighway" class="nh-badge px-2.5 py-0.5 rounded-md text-[11px] font-black text-white">NH-38 / NH-44</span>
-              </div>
-              <h3 id="distTitle" class="mt-4 font-display font-black text-2xl sm:text-3xl text-white">Thoothukudi</h3>
-              <p id="distLandmark" class="mt-1 text-xs font-bold text-emeraldHw uppercase tracking-wider">V.O.C. Port &amp; Pearl City</p>
-              <p id="distDesc" class="mt-3 text-sm text-slate-300 leading-relaxed">
-                International container port &amp; southern industrial gateway with 24/7 heavy-vehicle mechanic response.
-              </p>
-
-              <div class="mt-5 grid grid-cols-3 gap-2.5">
-                <div class="p-3 rounded-2xl bg-plumDeep/80 border border-white/10 text-center">
-                  <div id="distTrucks" class="font-display font-black text-lg text-saffron">460+</div>
-                  <div class="text-[10px] text-slate-400 mt-0.5" data-i18n="lbl_trucks">Trucks</div>
-                </div>
-                <div class="p-3 rounded-2xl bg-plumDeep/80 border border-white/10 text-center">
-                  <div id="distMechanics" class="font-display font-black text-lg text-emeraldHw">58</div>
-                  <div class="text-[10px] text-slate-400 mt-0.5" data-i18n="lbl_mechs">Mechanics</div>
-                </div>
-                <div class="p-3 rounded-2xl bg-plumDeep/80 border border-white/10 text-center">
-                  <div id="distSos" class="font-display font-black text-lg text-cyanElec">14m</div>
-                  <div class="text-[10px] text-slate-400 mt-0.5" data-i18n="lbl_sos">Avg SOS</div>
-                </div>
-              </div>
+          <article class="card card-hover trust-card">
+            <div class="trust-icon trust-icon-ocean">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/>
+              </svg>
             </div>
+            <h3 data-i18n="tr_own_t">Owner &amp; Fleet Clarity</h3>
+            <ul class="trust-list">
+              <li><span class="trust-check check-ocean">&#10003;</span><span data-i18n="tr_own_1"></span></li>
+              <li><span class="trust-check check-ocean">&#10003;</span><span data-i18n="tr_own_2"></span></li>
+              <li><span class="trust-check check-ocean">&#10003;</span><span data-i18n="tr_own_3"></span></li>
+              <li><span class="trust-check check-ocean">&#10003;</span><span data-i18n="tr_own_4"></span></li>
+            </ul>
+          </article>
 
-            <!-- South India State-Wide Live Counters -->
-            <div class="grid grid-cols-2 gap-3.5">
-              <div class="bento-card rounded-2xl p-4">
-                <div class="font-display font-black text-2xl sm:text-3xl text-saffron"><span class="counter" data-target="28500">0</span>+</div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="stat_drivers">Verified Drivers</div>
-              </div>
-              <div class="bento-card rounded-2xl p-4">
-                <div class="font-display font-black text-2xl sm:text-3xl text-cyanElec"><span class="counter" data-target="6400">0</span>+</div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="stat_owners">Fleet Owners</div>
-              </div>
-              <div class="bento-card rounded-2xl p-4">
-                <div class="font-display font-black text-2xl sm:text-3xl text-emeraldHw"><span class="counter" data-target="4200">0</span>+</div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="stat_mechanics">24/7 Mechanics</div>
-              </div>
-              <div class="bento-card rounded-2xl p-4">
-                <div class="font-display font-black text-2xl sm:text-3xl text-coral">5/5</div>
-                <div class="text-xs text-slate-300 mt-1" data-i18n="stat_states">South States</div>
-              </div>
+          <article class="card card-hover trust-card">
+            <div class="trust-icon trust-icon-palm">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
             </div>
-          </div>
+            <h3 data-i18n="tr_mec_t">Highway Mechanic Profiles</h3>
+            <ul class="trust-list">
+              <li><span class="trust-check check-palm">&#10003;</span><span data-i18n="tr_mec_1"></span></li>
+              <li><span class="trust-check check-palm">&#10003;</span><span data-i18n="tr_mec_2"></span></li>
+              <li><span class="trust-check check-palm">&#10003;</span><span data-i18n="tr_mec_3"></span></li>
+              <li><span class="trust-check check-palm">&#10003;</span><span data-i18n="tr_mec_4"></span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- =========================================
-         4. INTERACTIVE ROLE COMMAND DECK (ANIMATED CHARACTERS)
-         ========================================= -->
-    <section id="roles" class="py-16 sm:py-24 relative">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-saffron" data-i18n="roles_eyebrow">Built For The Highway Family</span>
-          <h2 class="mt-3 font-display font-black text-3xl sm:text-5xl text-white" data-i18n="roles_title">One Platform. Three Heroes.</h2>
-        </div>
-
-        <div class="flex flex-wrap justify-center gap-3 mb-10 reveal">
-          <button onclick="switchRole('drivers')" id="tab-drivers" class="role-tab px-6 py-3 rounded-2xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-saffron to-amber-400 text-plumDeep shadow-lg shadow-saffron/30" data-i18n="tab_drivers">Truck Drivers</button>
-          <button onclick="switchRole('owners')" id="tab-owners" class="role-tab px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bento-card text-slate-200" data-i18n="tab_owners">Fleet Owners</button>
-          <button onclick="switchRole('mechanics')" id="tab-mechanics" class="role-tab px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bento-card text-slate-200" data-i18n="tab_mechanics">Highway Mechanics</button>
-        </div>
-
-        <div id="roleContainer" class="bento-card rounded-3xl p-6 sm:p-10 reveal"></div>
-      </div>
-    </section>
-
-    <!-- =========================================
-         5. TRUSTED & EXPERIENCED 4-PILLAR BENTO GRID
-         ========================================= -->
-    <section id="trust" class="py-16 sm:py-24 relative">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-emeraldHw" data-i18n="trust_eyebrow">100% Verified Network</span>
-          <h2 class="mt-3 font-display font-black text-3xl sm:text-5xl text-white" data-i18n="trust_title">Trusted &amp; Experienced Professionals Only</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
-          <div class="bento-card rounded-3xl p-6">
-            <div class="w-12 h-12 rounded-2xl bg-saffron/20 text-saffron flex items-center justify-center mb-4 font-display font-black text-xl">RTO</div>
-            <h3 class="font-display font-bold text-lg text-white" data-i18n="t1_title">RTO License Verified</h3>
-            <p class="mt-2 text-xs sm:text-sm text-slate-300" data-i18n="t1_desc">Heavy-vehicle badge, Aadhaar, and RTO verification before every driver goes live.</p>
-          </div>
-          <div class="bento-card rounded-3xl p-6">
-            <div class="w-12 h-12 rounded-2xl bg-cyanElec/20 text-cyanElec flex items-center justify-center mb-4 font-display font-black text-xl">5Y+</div>
-            <h3 class="font-display font-bold text-lg text-white" data-i18n="t2_title">5+ Years Experience</h3>
-            <p class="mt-2 text-xs sm:text-sm text-slate-300" data-i18n="t2_desc">Highway veterans trained on multi-axle trailers, ports, and Western Ghats routes.</p>
-          </div>
-          <div class="bento-card rounded-3xl p-6">
-            <div class="w-12 h-12 rounded-2xl bg-emeraldHw/20 text-emeraldHw flex items-center justify-center mb-4 font-display font-black text-xl">SOS</div>
-            <h3 class="font-display font-bold text-lg text-white" data-i18n="t3_title">Under 18 Min SOS</h3>
-            <p class="mt-2 text-xs sm:text-sm text-slate-300" data-i18n="t3_desc">Certified diesel, tyre, and electrical mechanics stationed across all South Indian NHs.</p>
-          </div>
-          <div class="bento-card rounded-3xl p-6">
-            <div class="w-12 h-12 rounded-2xl bg-coral/20 text-coral flex items-center justify-center mb-4 font-display font-black text-xl">₹0</div>
-            <h3 class="font-display font-bold text-lg text-white" data-i18n="t4_title">Direct Zero-Delay Pay</h3>
-            <p class="mt-2 text-xs sm:text-sm text-slate-300" data-i18n="t4_desc">Transparent direct settlements between fleet owners and drivers with zero middlemen.</p>
+    <!-- =======================================================================
+         SECTION 7 — FREIGHT CORRIDOR EXPLORER + ILLUSTRATIVE APP PREVIEW
+         ======================================================================= -->
+    <section id="corridors" class="section section-sand">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow eyebrow-ocean" data-i18n="cor_eyebrow">South India Freight Corridors</span>
+            <h2 class="section-title" data-i18n="cor_title">Major Logistics Routes &amp; Port Links</h2>
+            <p class="section-sub" data-i18n="cor_sub"></p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- =========================================
-         6. PRODUCTION DOWNLOAD HUB (v1.0.0)
-         ========================================= -->
-    <section id="download" class="py-16 sm:py-24 relative">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-saffron" data-i18n="dl_eyebrow">Official Release</span>
-          <h2 class="mt-3 font-display font-black text-3xl sm:text-5xl text-white" data-i18n="dl_title">Download NammaDrivers</h2>
-          <p class="mt-3 text-slate-300 text-sm sm:text-base" data-i18n="dl_desc">Production-ready Windows desktop suite for Fleet Owners and Android APK for Drivers &amp; Mechanics.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
-          <!-- Windows .EXE -->
-          <div class="bento-card rounded-3xl p-8 border-saffron/40 flex flex-col justify-between reveal">
+        <div class="corridors-grid reveal">
+          <div class="card card-hover corridor-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-6">
-                <div class="w-14 h-14 rounded-2xl bg-saffron/20 text-saffron flex items-center justify-center">
-                  <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-saffron/20 text-saffron text-xs font-extrabold">v1.0.0 • .EXE Ready</span>
-              </div>
-              <h3 class="font-display font-extrabold text-2xl text-white" data-i18n="dl_win_title">Windows Desktop App</h3>
-              <p class="mt-2 text-slate-300 text-sm" data-i18n="dl_win_desc">Built for Fleet Owners &amp; Transport Offices managing multi-state South Indian fleets.</p>
-              <ul class="mt-5 space-y-2 text-sm text-slate-200">
-                <li class="flex items-center gap-2"><span class="text-saffron">✓</span> <span>Windows 10 / 11 (64-bit)</span></li>
-                <li class="flex items-center gap-2"><span class="text-saffron">✓</span> <span>Official Installer: <code class="text-saffron">NammaDrivers-Setup.exe</code></span></li>
-              </ul>
+              <span class="nh-badge">NH-44</span>
+              <h3 data-i18n="c1_t">North–South Spine</h3>
+              <p data-i18n="c1_d"></p>
             </div>
-            <button onclick="triggerOfficialDownload('windows')" class="mt-8 w-full py-4 rounded-2xl bg-gradient-to-r from-saffron to-amber-400 text-plumDeep font-extrabold text-base hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-saffron/30" data-i18n="dl_win_btn">
-              Download NammaDrivers-Setup.exe
-            </button>
+            <button type="button" class="corridor-jump" data-jump-corridor="nh44" data-i18n="cor_view_map">View on 3D Map &rarr;</button>
           </div>
 
-          <!-- Android .APK -->
-          <div class="bento-card rounded-3xl p-8 border-cyanElec/40 flex flex-col justify-between reveal">
+          <div class="card card-hover corridor-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-6">
-                <div class="w-14 h-14 rounded-2xl bg-cyanElec/20 text-cyanElec flex items-center justify-center">
-                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-cyanElec/20 text-cyanElec text-xs font-extrabold">v1.0.0 • Android APK</span>
-              </div>
-              <h3 class="font-display font-extrabold text-2xl text-white" data-i18n="dl_apk_title">Mobile App (Drivers &amp; Mechanics)</h3>
-              <p class="mt-2 text-slate-300 text-sm" data-i18n="dl_apk_desc">Low-data highway mobile app with one-tap GPS SOS alerts and 6-language support.</p>
-              <ul class="mt-5 space-y-2 text-sm text-slate-200">
-                <li class="flex items-center gap-2"><span class="text-cyanElec">✓</span> <span>Android 8.0+ (Works on Low Signal)</span></li>
-                <li class="flex items-center gap-2"><span class="text-cyanElec">✓</span> <span>Official Package: <code class="text-cyanElec">NammaDrivers.apk</code></span></li>
-              </ul>
+              <span class="nh-badge">NH-48</span>
+              <h3 data-i18n="c2_t">Bengaluru–Chennai Industrial Belt</h3>
+              <p data-i18n="c2_d"></p>
             </div>
-            <button onclick="triggerOfficialDownload('android')" class="mt-8 w-full py-4 rounded-2xl bg-gradient-to-r from-cyanElec to-emeraldHw text-plumDeep font-extrabold text-base hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-cyanElec/30" data-i18n="dl_apk_btn">
-              Download NammaDrivers.apk
-            </button>
+            <button type="button" class="corridor-jump" data-jump-corridor="nh48" data-i18n="cor_view_map">View on 3D Map &rarr;</button>
+          </div>
+
+          <div class="card card-hover corridor-card">
+            <div>
+              <span class="nh-badge">NH-544</span>
+              <h3 data-i18n="c3_t">Kerala–Coimbatore Link</h3>
+              <p data-i18n="c3_d"></p>
+            </div>
+            <button type="button" class="corridor-jump" data-jump-corridor="nh544" data-i18n="cor_view_map">View on 3D Map &rarr;</button>
+          </div>
+
+          <div class="card card-hover corridor-card">
+            <div>
+              <span class="nh-badge">NH-16</span>
+              <h3 data-i18n="c4_t">East Coast Port Corridor</h3>
+              <p data-i18n="c4_d"></p>
+            </div>
+            <button type="button" class="corridor-jump" data-jump-corridor="nh16" data-i18n="cor_view_map">View on 3D Map &rarr;</button>
+          </div>
+
+          <div class="card card-hover corridor-card">
+            <div>
+              <span class="nh-badge">NH-38</span>
+              <h3 data-i18n="c5_t">Tamil Nadu Port–Inland Corridor</h3>
+              <p data-i18n="c5_d"></p>
+            </div>
+            <button type="button" class="corridor-jump" data-jump-corridor="nh38" data-i18n="cor_view_map">View on 3D Map &rarr;</button>
+          </div>
+
+          <div class="card card-hover corridor-card corridor-card-dark">
+            <div>
+              <span class="nh-badge">NH-66</span>
+              <h3 data-i18n="c6_t">West Coast Arabian Sea Corridor</h3>
+              <p data-i18n="c6_d"></p>
+            </div>
+            <button type="button" class="corridor-jump" data-jump-corridor="nh66" data-i18n="cor_view_map">View on 3D Map &rarr;</button>
           </div>
         </div>
+
+        <!-- Illustrative App Preview -->
+        <div class="preview-box reveal">
+          <div class="preview-header">
+            <div>
+              <span class="eyebrow eyebrow-sky-dark" data-i18n="app_badge">Illustrative UI Concept — Not Live App Screenshots</span>
+              <h3 data-i18n="app_title">Android Mobile &amp; Windows Desktop Experience</h3>
+            </div>
+            <div class="preview-tabs" role="tablist" aria-label="App Preview Screens">
+              <button type="button" class="preview-tab is-active" data-preview-tab="login" data-i18n="prev_login">Mobile Login</button>
+              <button type="button" class="preview-tab" data-preview-tab="driver" data-i18n="prev_driver">Driver Interface</button>
+              <button type="button" class="preview-tab" data-preview-tab="mechanic" data-i18n="prev_mech">Mechanic Interface</button>
+              <button type="button" class="preview-tab" data-preview-tab="owner" data-i18n="prev_owner">Windows Owner Suite</button>
+            </div>
+          </div>
+
+          <div id="appPreviewCanvas" class="preview-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 8 — OFFICIAL DOWNLOAD HUB (v1.0.0 — EXACT RELEASE URLS)
+         ======================================================================= -->
+    <section id="download" class="section section-cream">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow eyebrow-saffron" data-i18n="dl_eyebrow">Official Release • v1.0.0</span>
+          <h2 class="section-title" data-i18n="dl_title">Download NammaDrivers</h2>
+          <p class="section-sub" data-i18n="dl_sub"></p>
+        </div>
+
+        <div class="download-grid reveal">
+          <!-- Windows Desktop -->
+          <div class="card card-hover dl-card dl-card-win">
+            <div>
+              <div class="dl-card-head">
+                <div class="dl-platform-icon dl-icon-win">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                </div>
+                <span class="dl-version-badge dl-badge-win">v1.0.0 &bull; Windows</span>
+              </div>
+
+              <h3 data-i18n="dl_win_t">Windows Desktop Application</h3>
+              <p class="dl-card-desc" data-i18n="dl_win_d"></p>
+
+              <div class="dl-spec-box">
+                <div class="dl-spec-row">
+                  <span class="dl-spec-label" data-i18n="dl_os_lbl">Supported OS:</span>
+                  <span class="dl-spec-val">Windows 10 / 11 (64-bit)</span>
+                </div>
+                <div class="dl-spec-row">
+                  <span class="dl-spec-label" data-i18n="dl_file_lbl">File:</span>
+                  <code class="dl-spec-val dl-file-win">NammaDrivers-Setup.exe</code>
+                </div>
+                <div class="dl-spec-row">
+                  <span class="dl-spec-label" data-i18n="dl_ver_lbl">Version:</span>
+                  <span class="dl-spec-val">v1.0.0</span>
+                </div>
+              </div>
+
+              <ol class="dl-steps">
+                <li data-i18n="win_step_1"></li>
+                <li data-i18n="win_step_2"></li>
+              </ol>
+            </div>
+
+            <a href="https://github.com/madhuran9345/nummadrivers/releases/latest/download/NammaDrivers-Setup.exe" download="NammaDrivers-Setup.exe" data-download-platform="windows" class="btn btn-primary dl-btn">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span data-i18n="dl_win_btn">Download NammaDrivers-Setup.exe</span>
+            </a>
+          </div>
+
+          <!-- Android Mobile -->
+          <div class="card card-hover dl-card dl-card-apk">
+            <div>
+              <div class="dl-card-head">
+                <div class="dl-platform-icon dl-icon-apk">
+                  <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <span class="dl-version-badge dl-badge-apk">v1.0.0 &bull; Android APK</span>
+              </div>
+
+              <h3 data-i18n="dl_apk_t">Android Mobile Application</h3>
+              <p class="dl-card-desc" data-i18n="dl_apk_d"></p>
+
+              <div class="dl-spec-box">
+                <div class="dl-spec-row">
+                  <span class="dl-spec-label" data-i18n="dl_os_lbl">Supported OS:</span>
+                  <span class="dl-spec-val">Android 8.0+</span>
+                </div>
+                <div class="dl-spec-row">
+                  <span class="dl-spec-label" data-i18n="dl_file_lbl">File:</span>
+                  <code class="dl-spec-val dl-file-apk">NammaDrivers.apk</code>
+                </div>
+                <div class="dl-spec-row">
+                  <span class="dl-spec-label" data-i18n="dl_ver_lbl">Version:</span>
+                  <span class="dl-spec-val">v1.0.0</span>
+                </div>
+              </div>
+
+              <ol class="dl-steps">
+                <li data-i18n="apk_step_1"></li>
+                <li data-i18n="apk_step_2"></li>
+              </ol>
+            </div>
+
+            <a href="https://github.com/madhuran9345/nummadrivers/releases/latest/download/NammaDrivers.apk" download="NammaDrivers.apk" data-download-platform="android" class="btn btn-palm dl-btn">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span data-i18n="dl_apk_btn">Download NammaDrivers.apk</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 9 — FREQUENTLY ASKED QUESTIONS
+         ======================================================================= -->
+    <section id="faq" class="section section-sand">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow eyebrow-saffron" data-i18n="faq_eyebrow">Helpful Answers</span>
+          <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+
+        <div id="faqList" class="faq-list reveal"></div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 bg-plumDeep/90 py-10 text-center">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="font-display font-extrabold text-white text-lg">Namma<span class="text-saffron">Drivers</span> <span class="text-xs font-normal text-slate-400">• nammadrivers.com</span></div>
-      <div class="text-xs text-slate-400" data-i18n="footer_copy">© 2026 NammaDrivers. Built for Tamil Nadu &amp; South India’s Highway Community.</div>
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">Namma<span>Drivers</span> <span style="font-size:0.75rem; padding:3px 8px; border-radius:6px; background:rgba(255,255,255,0.1); color:#FDE68A;">v1.0.0</span></div>
+          <p class="footer-tag" data-i18n="footer_tag"></p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="#world" data-i18n="nav_world">World</a>
+          <a href="#map-section" data-i18n="nav_map">3D Map</a>
+          <a href="#ecosystem" data-i18n="nav_ecosystem">Journey</a>
+          <a href="#sos-demo" data-i18n="nav_sos">Highway SOS</a>
+          <a href="#roles" data-i18n="nav_roles">Roles</a>
+          <a href="#download" data-i18n="nav_download">Download</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">&copy; 2026 NammaDrivers (nammadrivers.com). All rights reserved.</span>
+        <span>nammadrivers.com &bull; Tamil Nadu &amp; South India</span>
+      </div>
     </div>
   </footer>
 
-  <!-- =========================================
-       CLEAN OFFICIAL DOWNLOAD MODAL (ZERO GITHUB URL SHOWN)
-       ========================================= -->
-  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plumDeep/85 backdrop-blur-md">
-    <div class="bento-card rounded-3xl max-w-md w-full p-6 sm:p-8 relative panel-fade">
-      <button onclick="closeDownloadModal()" aria-label="Close" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  <!-- =========================================================================
+       OFFICIAL DOWNLOAD CONFIRMATION MODAL (ZERO RAW REPO URL IN UI)
+       ========================================================================= -->
+  <div id="downloadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalHeading" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close-x" data-close-modal aria-label="Close download modal">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
       </button>
 
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldHw/15 border border-emeraldHw/30 text-emeraldHw text-xs font-bold mb-4">
-        <span>✓</span>
-        <span data-i18n="modal_verified">Verified Official Installer • nammadrivers.com</span>
+      <span class="eyebrow eyebrow-palm" data-i18n="modal_badge">Official NammaDrivers Installer • nammadrivers.com</span>
+
+      <h3 id="modalHeading" style="margin:14px 0 4px; font-family:var(--font-display); font-size:1.5rem; font-weight:900; color:var(--indigo-deep);">Download Started</h3>
+      <p id="modalOs" style="margin:0; font-size:0.84rem; color:var(--ink-muted);">Windows 10 / 11 (64-bit)</p>
+
+      <div class="modal-file-bar">
+        <span id="modalFile">NammaDrivers-Setup.exe</span>
+        <span style="padding:3px 8px; border-radius:6px; background:#FFFFFF; color:var(--saffron); font-size:0.75rem;">v1.0.0</span>
       </div>
 
-      <h3 id="modalTitle" class="font-display font-black text-2xl text-white">NammaDrivers for Windows</h3>
-      <p id="modalSubtitle" class="text-sm text-slate-400 mt-1">Windows 10 / 11 (64-bit)</p>
+      <a id="modalRetryLink" href="https://github.com/madhuran9345/nummadrivers/releases/latest/download/NammaDrivers-Setup.exe" download="NammaDrivers-Setup.exe" class="modal-retry" data-i18n="modal_retry">
+        Click here if your download did not start automatically
+      </a>
 
-      <div class="mt-4 p-3.5 rounded-xl bg-plumDeep/90 border border-white/15 flex items-center justify-between gap-2">
-        <span id="modalFilename" class="text-sm font-extrabold text-saffron truncate">NammaDrivers-Setup.exe</span>
-        <span class="text-xs font-bold text-emeraldHw shrink-0">v1.0.0</span>
+      <div class="modal-guide">
+        <h4 data-i18n="modal_guide_hdr">Quick 2-Step Installation</h4>
+        <ol id="modalStepsList" class="dl-steps" style="margin-top:0;"></ol>
       </div>
 
-      <div class="mt-3 text-center">
-        <button onclick="retryCurrentDownload()" class="text-xs text-cyanElec hover:underline font-semibold" data-i18n="modal_fallback">
-          Click here if download didn't start automatically
-        </button>
-      </div>
-
-      <div class="mt-5 p-4 rounded-2xl bg-plumDeep/75 border border-white/10">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2" data-i18n="modal_steps_hdr">Quick 2-Step Install</h4>
-        <ol id="modalSteps" class="space-y-2 text-xs text-slate-300 list-decimal list-inside leading-relaxed"></ol>
-      </div>
-
-      <button onclick="closeDownloadModal()" class="mt-5 w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm" data-i18n="modal_close">Close</button>
+      <button type="button" class="btn btn-indigo" style="width:100%; margin-top:18px;" data-close-modal data-i18n="modal_close">Close</button>
     </div>
   </div>
 
-  <script>
-    // =========================================
-    // 1. INTERNAL DOWNLOAD CONFIG (NEVER EXPOSED IN UI)
-    // =========================================
-    const DOWNLOAD_CONFIG = {
-      windows: {
-        url: 'https://github.com/madhuran9345/nummadrivers/releases/latest/download/NammaDrivers-Setup.exe',
-        filename: 'NammaDrivers-Setup.exe',
-        size: 'Windows 10 / 11 (64-bit)'
-      },
-      android: {
-        url: 'https://github.com/madhuran9345/nummadrivers/releases/latest/download/NammaDrivers.apk',
-        filename: 'NammaDrivers.apk',
-        size: 'Android 8.0+'
-      }
-    };
-    let activePlatform = 'windows';
-
-    function startDownload(platform) {
-      const cfg = DOWNLOAD_CONFIG[platform];
-      const a = document.createElement('a');
-      a.href = cfg.url;
-      a.download = cfg.filename;
-      a.rel = 'noopener';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    function triggerOfficialDownload(platform) {
-      activePlatform = platform;
-      startDownload(platform);
-      showDownloadModal(platform);
-    }
-
-    function retryCurrentDownload() { startDownload(activePlatform); }
-
-    // =========================================
-    // 2. FULL 6-LANGUAGE SYSTEM (EN, TA, HI, TE, KN, ML)
-    // =========================================
-    let currentLang = localStorage.getItem('nd_lang_v2') || 'en';
-    const LANG_LABELS = { en: 'EN', ta: 'தமிழ்', hi: 'हिन्दी', te: 'తెలుగు', kn: 'ಕನ್ನಡ', ml: 'മലയാളം' };
-
-    const I18N = {
-      en: {
-        nav_cinema: 'Cinema', nav_map: 'South India 3D Map', nav_roles: 'Roles', nav_trust: 'Trust', nav_download: 'Download', nav_cta: 'Get App',
-        hero_badge: '5 South Indian States Live', hero_title_1: 'South India’s Highway', hero_title_2: 'Family, Connected 24/7.',
-        hero_subtitle: 'Connecting RTO-verified Truck Drivers, experienced Fleet Owners, and 24/7 Highway Mechanics across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh & Telangana.',
-        btn_win: 'Windows .EXE', btn_apk: 'Android .APK', btn_hide_ui: 'Hide UI / Cinema', btn_show_ui: 'Show UI',
-        cam_auto: 'Auto Cinema', cam_eagle: 'Eagle View', cam_front: 'Front', cam_side: 'Side', cam_rear: 'Rear',
-        light_sunset: 'Golden Sunset', light_day: 'Vibrant Day', light_night: 'Highway Night',
-        map_eyebrow: '3D South India & Tamil Nadu Atlas', map_title: '5 States. Ports, Rivers, Hills & Highways.',
-        map_desc: 'Explore Tamil Nadu and all of South India in interactive 3D. Filter by state or click any major district to inspect active trucks, 24/7 mechanics, and landmarks.',
-        map_tilt_flat: 'Switch to Flat View', map_tilt_3d: 'Switch to 3D Tilt', st_all: 'All South India',
-        lbl_trucks: 'Trucks', lbl_mechs: 'Mechanics', lbl_sos: 'Avg SOS',
-        stat_drivers: 'Verified Drivers', stat_owners: 'Fleet Owners', stat_mechanics: '24/7 Mechanics', stat_states: 'South States',
-        roles_eyebrow: 'Built For The Highway Family', roles_title: 'One Platform. Three Heroes.',
-        tab_drivers: 'Truck Drivers', tab_owners: 'Fleet Owners', tab_mechanics: 'Highway Mechanics',
-        trust_eyebrow: '100% Verified Network', trust_title: 'Trusted & Experienced Professionals Only',
-        t1_title: 'RTO License Verified', t1_desc: 'Heavy-vehicle badge, Aadhaar, and RTO verification before every driver goes live.',
-        t2_title: '5+ Years Experience', t2_desc: 'Highway veterans trained on multi-axle trailers, ports, and Western Ghats routes.',
-        t3_title: 'Under 18 Min SOS', t3_desc: 'Certified diesel, tyre, and electrical mechanics stationed across all South Indian NHs.',
-        t4_title: 'Direct Zero-Delay Pay', t4_desc: 'Transparent direct settlements between fleet owners and drivers with zero middlemen.',
-        dl_eyebrow: 'Official Release', dl_title: 'Download NammaDrivers', dl_desc: 'Production-ready Windows desktop suite for Fleet Owners and Android APK for Drivers & Mechanics.',
-        dl_win_title: 'Windows Desktop App', dl_win_desc: 'Built for Fleet Owners & Transport Offices managing multi-state South Indian fleets.', dl_win_btn: 'Download NammaDrivers-Setup.exe',
-        dl_apk_title: 'Mobile App (Drivers & Mechanics)', dl_apk_desc: 'Low-data highway mobile app with one-tap GPS SOS alerts and 6-language support.', dl_apk_btn: 'Download NammaDrivers.apk',
-        footer_copy: '© 2026 NammaDrivers. Built for Tamil Nadu & South India’s Highway Community.',
-        modal_verified: 'Verified Official Installer • nammadrivers.com', modal_fallback: "Click here if download didn't start automatically",
-        modal_steps_hdr: 'Quick 2-Step Install', modal_close: 'Close',
-        win_label: 'NammaDrivers for Windows', apk_label: 'NammaDrivers for Android',
-        win_s1: 'Open NammaDrivers-Setup.exe from your browser downloads.', win_s2: 'If Windows SmartScreen appears, click "More info" → "Run anyway" to install.',
-        apk_s1: 'Tap NammaDrivers.apk in your notification bar or Downloads folder.', apk_s2: 'Allow installation from this source if prompted, then tap Install.'
-      },
-      ta: {
-        nav_cinema: 'சினிமா', nav_map: 'தென்னிந்தியா 3D வரைபடம்', nav_roles: 'பயனர்கள்', nav_trust: 'நம்பிக்கை', nav_download: 'பதிவிறக்கம்', nav_cta: 'ஆப் பெறுக',
-        hero_badge: '5 தென்னிந்திய மாநிலங்களிலும் நேரலை', hero_title_1: 'தென்னிந்திய நெடுஞ்சாலை', hero_title_2: 'குடும்பம், 24/7 இணைப்பில்.',
-        hero_subtitle: 'தமிழ்நாடு, கேரளா, கர்நாடகா, ஆந்திரா & தெலங்கானா முழுவதும் RTO சரிபார்க்கப்பட்ட ஓட்டுநர்கள், உரிமையாளர்கள் மற்றும் 24/7 மெக்கானிக்குகளை இணைக்கும் தளம்.',
-        btn_win: 'Windows .EXE', btn_apk: 'Android .APK', btn_hide_ui: 'திரை மறை / சினிமா', btn_show_ui: 'திரை காட்டு',
-        cam_auto: 'தானியங்கி சினிமா', cam_eagle: 'கழுகு பார்வை', cam_front: 'முன்பக்கம்', cam_side: 'பக்கவாட்டு', cam_rear: 'பின்பக்கம்',
-        light_sunset: 'மாலை பொன்வெயில்', light_day: 'பகல்', light_night: 'இரவு',
-        map_eyebrow: '3D தென்னிந்தியா & தமிழ்நாடு வரைபடம்', map_title: '5 மாநிலங்கள். துறைமுகங்கள், ஆறுகள் & நெடுஞ்சாலைகள்.',
-        map_desc: 'தமிழ்நாடு மற்றும் தென்னிந்தியாவின் முக்கிய மாவட்டங்களைத் தொட்டு லாரிகள், 24/7 மெக்கானிக்குகள் மற்றும் வழித்தடங்களை அறியவும்.',
-        map_tilt_flat: 'சமதள பார்வை', map_tilt_3d: '3D பார்வை', st_all: 'முழு தென்னிந்தியா',
-        lbl_trucks: 'லாரிகள்', lbl_mechs: 'மெக்கானிக்', lbl_sos: 'SOS நேரம்',
-        stat_drivers: 'சரிபார்க்கப்பட்ட ஓட்டுநர்கள்', stat_owners: 'லாரி உரிமையாளர்கள்', stat_mechanics: '24/7 மெக்கானிக்குகள்', stat_states: 'தென் மாநிலங்கள்',
-        roles_eyebrow: 'நெடுஞ்சாலை சமூகத்திற்காக', roles_title: 'ஒரே தளம். மூன்று தூண்கள்.',
-        tab_drivers: 'லாரி ஓட்டுநர்கள்', tab_owners: 'லாரி உரிமையாளர்கள்', tab_mechanics: 'நெடுஞ்சாலை மெக்கானிக்குகள்',
-        trust_eyebrow: '100% சரிபார்க்கப்பட்ட வலையமைப்பு', trust_title: 'நம்பகமான & அனுபவமிக்க நிபுணர்கள் மட்டுமே',
-        t1_title: 'RTO உரிம சரிபார்ப்பு', t1_desc: 'கனரக வாகன உரிமம், ஆதார் மற்றும் RTO சரிபார்ப்புக்குப் பிறகே இணைப்பு.',
-        t2_title: '5+ ஆண்டுகள் அனுபவம்', t2_desc: 'மல்டி-ஆக்சில், துறைமுகம் மற்றும் மலைப்பாதைகளில் அனுபவம் கொண்ட ஓட்டுநர்கள்.',
-        t3_title: '18 நிமிடத்தில் SOS', t3_desc: 'தென்னிந்திய நெடுஞ்சாலைகளில் சான்றிதழ் பெற்ற டீசல், டயர் மெக்கானிக்குகள்.',
-        t4_title: 'நேரடி உடனடி கட்டணம்', t4_desc: 'இடைத்தரகர்கள் இல்லாமல் உரிமையாளர்-ஓட்டுநர் நேரடி பரிவர்த்தனை.',
-        dl_eyebrow: 'அதிகாரப்பூர்வ வெளியீடு', dl_title: 'NammaDrivers பதிவிறக்கம்', dl_desc: 'உரிமையாளர்களுக்கான Windows கணினி செயலி மற்றும் ஓட்டுநர்/மெக்கானிக்குகளுக்கான Android APK.',
-        dl_win_title: 'Windows கணினி செயலி', dl_win_desc: 'பல மாநில லாரிகளை நிர்வகிக்கும் உரிமையாளர்கள் & போக்குவரத்து அலுவலகங்களுக்காக.', dl_win_btn: 'NammaDrivers-Setup.exe பதிவிறக்கம்',
-        dl_apk_title: 'மொபைல் செயலி (ஓட்டுநர் & மெக்கானிக்)', dl_apk_desc: 'குறைந்த டேட்டாவில் இயங்கும், ஒன்-டேப் GPS SOS மற்றும் 6 மொழி ஆதரவு கொண்ட செயலி.', dl_apk_btn: 'NammaDrivers.apk பதிவிறக்கம்',
-        footer_copy: '© 2026 NammaDrivers. தமிழ்நாடு & தென்னிந்திய போக்குவரத்து சமூகத்திற்காக.',
-        modal_verified: 'சரிபார்க்கப்பட்ட அதிகாரப்பூர்வ நிறுவி • nammadrivers.com', modal_fallback: 'பதிவிறக்கம் தொடங்கவில்லை என்றால் இங்கே கிளிக் செய்க',
-        modal_steps_hdr: 'விரைவு 2-படி நிறுவல்', modal_close: 'மூடு',
-        win_label: 'Windows-க்கான NammaDrivers', apk_label: 'Android-க்கான NammaDrivers',
-        win_s1: 'உலாவி பதிவிறக்கங்களில் NammaDrivers-Setup.exe கோப்பைத் திறக்கவும்.', win_s2: 'SmartScreen தோன்றினால் "More info" → "Run anyway" கிளிக் செய்யவும்.',
-        apk_s1: 'Downloads கோப்புறையில் NammaDrivers.apk ஐத் தட்டவும்.', apk_s2: 'அனுமதி வழங்கி Install என்பதைத் தட்டவும்.'
-      },
-      hi: {
-        nav_cinema: 'सिनेमा', nav_map: 'दक्षिण भारत 3D मैप', nav_roles: 'भूमिकाएँ', nav_trust: 'भरोसा', nav_download: 'डाउनलोड', nav_cta: 'ऐप लें',
-        hero_badge: '5 दक्षिण भारतीय राज्यों में लाइव', hero_title_1: 'दक्षिण भारत का हाईवे', hero_title_2: 'परिवार, 24/7 जुड़ा हुआ।',
-        hero_subtitle: 'तमिलनाडु, केरल, कर्नाटक, आंध्र प्रदेश और तेलंगाना में RTO-सत्यापित ट्रक ड्राइवरों, फ्लीट मालिकों और 24/7 हाईवे मैकेनिकों को जोड़ता है।',
-        btn_win: 'Windows .EXE', btn_apk: 'Android .APK', btn_hide_ui: 'UI छुपाएँ / सिनेमा', btn_show_ui: 'UI दिखाएँ',
-        cam_auto: 'ऑटो सिनेमा', cam_eagle: 'ईगल व्यू', cam_front: 'सामने', cam_side: 'साइड', cam_rear: 'पीछे',
-        light_sunset: 'सुनहरा सूर्यास्त', light_day: 'दिन', light_night: 'हाईवे रात',
-        map_eyebrow: '3D दक्षिण भारत और तमिलनाडु एटलस', map_title: '5 राज्य। बंदरगाह, नदियाँ, पहाड़ और हाईवे।',
-        map_desc: 'इंटरैक्टिव 3D में तमिलनाडु और पूरे दक्षिण भारत को देखें। सक्रिय ट्रक और 24/7 मैकेनिक देखने के लिए किसी भी जिले पर क्लिक करें।',
-        map_tilt_flat: 'फ्लैट व्यू', map_tilt_3d: '3D टिल्ट व्यू', st_all: 'पूरा दक्षिण भारत',
-        lbl_trucks: 'ट्रक', lbl_mechs: 'मैकेनिक', lbl_sos: 'औसत SOS',
-        stat_drivers: 'सत्यापित ड्राइवर', stat_owners: 'फ्लीट मालिक', stat_mechanics: '24/7 मैकेनिक', stat_states: 'दक्षिणी राज्य',
-        roles_eyebrow: 'हाईवे परिवार के लिए निर्मित', roles_title: 'एक प्लेटफॉर्म। तीन स्तंभ।',
-        tab_drivers: 'ट्रक ड्राइवर', tab_owners: 'फ्लीट मालिक', tab_mechanics: 'हाईवे मैकेनिक',
-        trust_eyebrow: '100% सत्यापित नेटवर्क', trust_title: 'केवल भरोसेमंद और अनुभवी पेशेवर',
-        t1_title: 'RTO लाइसेंस सत्यापित', t1_desc: 'हर ड्राइवर के जुड़ने से पहले भारी वाहन बैज, आधार और RTO जांच।',
-        t2_title: '5+ वर्ष का अनुभव', t2_desc: 'मल्टी-एक्सल ट्रेलर, पोर्ट और घाट मार्गों में प्रशिक्षित अनुभवी ड्राइवर।',
-        t3_title: '18 मिनट में SOS', t3_desc: 'सभी प्रमुख राष्ट्रीय राजमार्गों पर प्रमाणित डीजल और टायर मैकेनिक।',
-        t4_title: 'सीधा त्वरित भुगतान', t4_desc: 'बिना किसी बिचौलिए के मालिक और ड्राइवर के बीच सीधा पारदर्शी भुगतान।',
-        dl_eyebrow: 'आधिकारिक रिलीज़', dl_title: 'NammaDrivers डाउनलोड करें', dl_desc: 'फ्लीट मालिकों के लिए Windows डेस्कटॉप ऐप और ड्राइवर/मैकेनिक के लिए Android APK।',
-        dl_win_title: 'Windows डेस्कटॉप ऐप', dl_win_desc: 'दक्षिण भारत में कई ट्रकों का प्रबंधन करने वाले फ्लीट मालिकों के लिए।', dl_win_btn: 'NammaDrivers-Setup.exe डाउनलोड करें',
-        dl_apk_title: 'मोबाइल ऐप (ड्राइवर और मैकेनिक)', dl_apk_desc: 'वन-टैप GPS SOS और 6-भाषा सपोर्ट वाला हल्का हाईवे मोबाइल ऐप।', dl_apk_btn: 'NammaDrivers.apk डाउनलोड करें',
-        footer_copy: '© 2026 NammaDrivers। तमिलनाडु और दक्षिण भारत के परिवहन समुदाय के लिए।',
-        modal_verified: 'सत्यापित आधिकारिक इंस्टॉलर • nammadrivers.com', modal_fallback: 'यदि डाउनलोड शुरू नहीं हुआ तो यहाँ क्लिक करें',
-        modal_steps_hdr: 'त्वरित 2-चरणीय इंस्टॉल', modal_close: 'बंद करें',
-        win_label: 'Windows के लिए NammaDrivers', apk_label: 'Android के लिए NammaDrivers',
-        win_s1: 'अपने ब्राउज़र डाउनलोड से NammaDrivers-Setup.exe खोलें।', win_s2: 'SmartScreen दिखने पर "More info" → "Run anyway" पर क्लिक करें।',
-        apk_s1: 'Downloads फ़ोल्डर में NammaDrivers.apk पर टैप करें।', apk_s2: 'अनुमति दें और Install पर टैप करें।'
-      },
-      te: {
-        nav_cinema: 'సినిమా', nav_map: 'దక్షిణ భారత 3D మ్యాప్', nav_roles: 'పాత్రలు', nav_trust: 'నమ్మకం', nav_download: 'డౌన్‌లోడ్', nav_cta: 'యాప్ పొందండి',
-        hero_badge: '5 దక్షిణ భారత రాష్ట్రాల్లో లైవ్', hero_title_1: 'దక్షిణ భారత హైవే', hero_title_2: 'కుటుంబం, 24/7 కనెక్ట్.',
-        hero_subtitle: 'తమిళనాడు, కేరళ, కర్ణాటక, ఆంధ్రప్రదేశ్ & తెలంగాణ అంతటా RTO ధృవీకరించిన డ్రైవర్లు, యజమానులు మరియు 24/7 మెకానిక్‌లను కలుపుతుంది.',
-        btn_win: 'Windows .EXE', btn_apk: 'Android .APK', btn_hide_ui: 'UI దాచు / సినిమా', btn_show_ui: 'UI చూపు',
-        cam_auto: 'ఆటో సినిమా', cam_eagle: 'ఈగిల్ వ్యూ', cam_front: 'ముందు', cam_side: 'పక్క', cam_rear: 'వెనుక',
-        light_sunset: 'సూర్యాస్తమయం', light_day: 'పగలు', light_night: 'రాత్రి',
-        map_eyebrow: '3D దక్షిణ భారత & తమిళనాడు అట్లాస్', map_title: '5 రాష్ట్రాలు. పోర్టులు, నదులు, కొండలు & హైవేలు.',
-        map_desc: 'తమిళనాడు మరియు దక్షిణ భారతదేశాన్ని 3D లో చూడండి. ఏదైనా జిల్లాపై క్లిక్ చేసి ట్రక్కులు మరియు 24/7 మెకానిక్‌లను పరిశీలించండి.',
-        map_tilt_flat: 'ఫ్లాట్ వ్యూ', map_tilt_3d: '3D వ్యూ', st_all: 'మొత్తం దక్షిణ భారతం',
-        lbl_trucks: 'ట్రక్కులు', lbl_mechs: 'మెకానిక్‌లు', lbl_sos: 'సగటు SOS',
-        stat_drivers: 'ధృవీకరించిన డ్రైవర్లు', stat_owners: 'ఫ్లీట్ యజమానులు', stat_mechanics: '24/7 మెకానిక్‌లు', stat_states: 'దక్షిణ రాష్ట్రాలు',
-        roles_eyebrow: 'హైవే కుటుంబం కోసం', roles_title: 'ఒకే ప్లాట్‌ఫారమ్. మూడు స్తంభాలు.',
-        tab_drivers: 'ట్రక్ డ్రైవర్లు', tab_owners: 'ఫ్లీట్ యజమానులు', tab_mechanics: 'హైవే మెకానిక్‌లు',
-        trust_eyebrow: '100% ధృవీకరించిన నెట్‌వర్క్', trust_title: 'నమ్మకమైన & అనుభవజ్ఞులైన నిపుణులు మాత్రమే',
-        t1_title: 'RTO లైసెన్స్ తనిఖీ', t1_desc: 'ప్రతి డ్రైవర్‌కు హెవీ వెహికల్ బ్యాడ్జ్, ఆధార్ మరియు RTO ధృవీకరణ.',
-        t2_title: '5+ ఏళ్ల అనుభవం', t2_desc: 'మల్టీ-యాక్సిల్, పోర్ట్ మరియు ఘాట్ రోడ్లలో అనుభవం ఉన్న డ్రైవర్లు.',
-        t3_title: '18 నిమిషాల్లో SOS', t3_desc: 'అన్ని ప్రధాన జాతీయ రహదారులపై 24/7 డీజిల్ & టైర్ మెకానిక్‌లు.',
-        t4_title: 'నేరుగా చెల్లింపులు', t4_desc: 'మధ్యవర్తులు లేకుండా యజమాని నుండి డ్రైవర్‌కు నేరుగా పారదర్శక చెల్లింపు.',
-        dl_eyebrow: 'అధికారిక విడుదల', dl_title: 'NammaDrivers డౌన్‌లోడ్', dl_desc: 'ఫ్లీట్ యజమానులకు Windows యాప్ మరియు డ్రైవర్/మెకానిక్‌లకు Android APK.',
-        dl_win_title: 'Windows డెస్క్‌టాప్ యాప్', dl_win_desc: 'అనేక ట్రక్కులను నిర్వహించే యజమానులు & ట్రాన్స్‌పోర్ట్ ఆఫీసుల కోసం.', dl_win_btn: 'NammaDrivers-Setup.exe డౌన్‌లోడ్',
-        dl_apk_title: 'మొబైల్ యాప్ (డ్రైవర్లు & మెకానిక్‌లు)', dl_apk_desc: 'వన్-ట్యాప్ GPS SOS మరియు 6 భాషల సపోర్ట్ ఉన్న హైవే మొబైల్ యాప్.', dl_apk_btn: 'NammaDrivers.apk డౌన్‌లోడ్',
-        footer_copy: '© 2026 NammaDrivers. తమిళనాడు & దక్షిణ భారత రవాణా సమాజం కోసం.',
-        modal_verified: 'ధృవీకరించిన అధికారిక ఇన్‌స్టాలర్ • nammadrivers.com', modal_fallback: 'డౌన్‌లోడ్ ప్రారంభం కాకపోతే ఇక్కడ క్లిక్ చేయండి',
-        modal_steps_hdr: 'త్వరిత 2-దశల ఇన్‌స్టాల్', modal_close: 'మూసివేయి',
-        win_label: 'Windows కోసం NammaDrivers', apk_label: 'Android కోసం NammaDrivers',
-        win_s1: 'మీ బ్రౌజర్ డౌన్‌లోడ్‌లలో NammaDrivers-Setup.exe తెరవండి.', win_s2: 'SmartScreen కనిపిస్తే "More info" → "Run anyway" క్లిక్ చేయండి.',
-        apk_s1: 'Downloads ఫోల్డర్‌లో NammaDrivers.apk పై ట్యాప్ చేయండి.', apk_s2: 'అనుమతించి Install పై ట్యాప్ చేయండి.'
-      },
-      kn: {
-        nav_cinema: 'ಸಿನಿಮಾ', nav_map: 'ದಕ್ಷಿಣ ಭಾರತ 3D ನಕ್ಷೆ', nav_roles: 'ಪಾತ್ರಗಳು', nav_trust: 'ನಂಬಿಕೆ', nav_download: 'ಡೌನ್‌ಲೋಡ್', nav_cta: 'ಆ್ಯಪ್ ಪಡೆಯಿರಿ',
-        hero_badge: '5 ದಕ್ಷಿಣ ರಾಜ್ಯಗಳಲ್ಲಿ ಲೈವ್', hero_title_1: 'ದಕ್ಷಿಣ ಭಾರತದ ಹೆದ್ದಾರಿ', hero_title_2: 'ಕುಟುಂಬ, 24/7 ಸಂಪರ್ಕ.',
-        hero_subtitle: 'ತಮಿಳುನಾಡು, ಕೇರಳ, ಕರ್ನಾಟಕ, ಆಂಧ್ರಪ್ರದೇಶ ಮತ್ತು ತೆಲಂಗಾಣದಾದ್ಯಂತ RTO ಪರಿಶೀಲಿಸಿದ ಚಾಲಕರು, ಮಾಲೀಕರು ಮತ್ತು 24/7 ಮೆಕ್ಯಾನಿಕ್‌ಗಳನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ.',
-        btn_win: 'Windows .EXE', btn_apk: 'Android .APK', btn_hide_ui: 'UI ಮರೆಮಾಡಿ', btn_show_ui: 'UI ತೋರಿಸಿ',
-        cam_auto: 'ಆಟೋ ಸಿನಿಮಾ', cam_eagle: 'ಹದ್ದಿನ ನೋಟ', cam_front: 'ಮುಂಭಾಗ', cam_side: 'ಪಕ್ಕ', cam_rear: 'ಹಿಂಭಾಗ',
-        light_sunset: 'ಸೂರ್ಯಾಸ್ತ', light_day: 'ಹಗಲು', light_night: 'ರಾತ್ರಿ',
-        map_eyebrow: '3D ದಕ್ಷಿಣ ಭಾರತ & ತಮಿಳುನಾಡು ನಕ್ಷೆ', map_title: '5 ರಾಜ್ಯಗಳು. ಬಂದರುಗಳು, ನದಿಗಳು, ಬೆಟ್ಟಗಳು & ಹೆದ್ದಾರಿಗಳು.',
-        map_desc: 'ತಮಿಳುನಾಡು ಮತ್ತು ದಕ್ಷಿಣ ಭಾರತವನ್ನು 3D ನಲ್ಲಿ ಅನ್ವೇಷಿಸಿ. ಯಾವುದೇ ಜಿಲ್ಲೆಯ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ಟ್ರಕ್‌ಗಳು ಮತ್ತು 24/7 ಮೆಕ್ಯಾನಿಕ್‌ಗಳನ್ನು ನೋಡಿ.',
-        map_tilt_flat: 'ಫ್ಲಾಟ್ ನೋಟ', map_tilt_3d: '3D ನೋಟ', st_all: 'ಎಲ್ಲಾ ದಕ್ಷಿಣ ಭಾರತ',
-        lbl_trucks: 'ಟ್ರಕ್‌ಗಳು', lbl_mechs: 'ಮೆಕ್ಯಾನಿಕ್', lbl_sos: 'SOS ಸಮಯ',
-        stat_drivers: 'ಪರಿಶೀಲಿಸಿದ ಚಾಲಕರು', stat_owners: 'ಫ್ಲೀಟ್ ಮಾಲೀಕರು', stat_mechanics: '24/7 ಮೆಕ್ಯಾನಿಕ್‌ಗಳು', stat_states: 'ದಕ್ಷಿಣ ರಾಜ್ಯಗಳು',
-        roles_eyebrow: 'ಹೆದ್ದಾರಿ ಕುಟುಂಬಕ್ಕಾಗಿ', roles_title: 'ಒಂದೇ ವೇದಿಕೆ. ಮೂರು ಸ್ತಂಭಗಳು.',
-        tab_drivers: 'ಟ್ರಕ್ ಚಾಲಕರು', tab_owners: 'ಫ್ಲೀಟ್ ಮಾಲೀಕರು', tab_mechanics: 'ಹೆದ್ದಾರಿ ಮೆಕ್ಯಾನಿಕ್‌ಗಳು',
-        trust_eyebrow: '100% ಪರಿಶೀಲಿಸಿದ ಜಾಲ', trust_title: 'ನಂಬಿಕಸ್ಥ & ಅನುಭವಿ ವೃತ್ತಿಪರರು ಮಾತ್ರ',
-        t1_title: 'RTO ಪರವಾನಗಿ ಪರಿಶೀಲನೆ', t1_desc: 'ಪ್ರತಿ ಚಾಲಕರಿಗೂ ಭಾರೀ ವಾಹನ ಬ್ಯಾಡ್ಜ್, ಆಧಾರ್ ಮತ್ತು RTO ಪರಿಶೀಲನೆ.',
-        t2_title: '5+ ವರ್ಷಗಳ ಅನುಭವ', t2_desc: 'ಮಲ್ಟಿ-ಆಕ್ಸಲ್, ಬಂದರು ಮತ್ತು ಘಾಟ್ ರಸ್ತೆಗಳಲ್ಲಿ ನುರಿತ ಚಾಲಕರು.',
-        t3_title: '18 ನಿಮಿಷದಲ್ಲಿ SOS', t3_desc: 'ಎಲ್ಲಾ ರಾಷ್ಟ್ರೀಯ ಹೆದ್ದಾರಿಗಳಲ್ಲಿ ಪ್ರಮಾಣೀಕೃತ ಡೀಸೆಲ್ ಮತ್ತು ಟೈರ್ ಮೆಕ್ಯಾನಿಕ್‌ಗಳು.',
-        t4_title: 'ನೇರ ಪಾವತಿ', t4_desc: 'ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ಮಾಲೀಕರು ಮತ್ತು ಚಾಲಕರ ನಡುವೆ ನೇರ ಪಾರದರ್ಶಕ ಪಾವತಿ.',
-        dl_eyebrow: 'ಅಧಿಕೃತ ಬಿಡುಗಡೆ', dl_title: 'NammaDrivers ಡೌನ್‌ಲೋಡ್', dl_desc: 'ಮಾಲೀಕರಿಗಾಗಿ Windows ಆ್ಯಪ್ ಮತ್ತು ಚಾಲಕರು/ಮೆಕ್ಯಾನಿಕ್‌ಗಳಿಗಾಗಿ Android APK.',
-        dl_win_title: 'Windows ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್', dl_win_desc: 'ಅನೇಕ ಟ್ರಕ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸುವ ಫ್ಲೀಟ್ ಮಾಲೀಕರು ಮತ್ತು ಕಚೇರಿಗಳಿಗಾಗಿ.', dl_win_btn: 'NammaDrivers-Setup.exe ಡೌನ್‌ಲೋಡ್',
-        dl_apk_title: 'ಮೊಬೈಲ್ ಆ್ಯಪ್ (ಚಾಲಕರು & ಮೆಕ್ಯಾನಿಕ್‌ಗಳು)', dl_apk_desc: 'ಒನ್-ಟ್ಯಾಪ್ GPS SOS ಮತ್ತು 6 ಭಾಷೆಗಳ ಬೆಂಬಲವಿರುವ ಹೆದ್ದಾರಿ ಆ್ಯಪ್.', dl_apk_btn: 'NammaDrivers.apk ಡೌನ್‌ಲೋಡ್',
-        footer_copy: '© 2026 NammaDrivers. ತಮಿಳುನಾಡು & ದಕ್ಷಿಣ ಭಾರತದ ಸಾರಿಗೆ ಸಮುದಾಯಕ್ಕಾಗಿ.',
-        modal_verified: 'ಪರಿಶೀಲಿಸಿದ ಅಧಿಕೃತ ಇನ್‌ಸ್ಟಾಲರ್ • nammadrivers.com', modal_fallback: 'ಡೌನ್‌ಲೋಡ್ ಪ್ರಾರಂಭವಾಗದಿದ್ದರೆ ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ',
-        modal_steps_hdr: 'ತ್ವರಿತ 2-ಹಂತದ ಇನ್‌ಸ್ಟಾಲ್', modal_close: 'ಮುಚ್ಚಿ',
-        win_label: 'Windows ಗಾಗಿ NammaDrivers', apk_label: 'Android ಗಾಗಿ NammaDrivers',
-        win_s1: 'ನಿಮ್ಮ ಬ್ರೌಸರ್ ಡೌನ್‌ಲೋಡ್‌ಗಳಿಂದ NammaDrivers-Setup.exe ತೆರೆಯಿರಿ.', win_s2: 'SmartScreen ಕಾಣಿಸಿದರೆ "More info" → "Run anyway" ಕ್ಲಿಕ್ ಮಾಡಿ.',
-        apk_s1: 'Downloads ಫೋಲ್ಡರ್‌ನಲ್ಲಿ NammaDrivers.apk ಟ್ಯಾಪ್ ಮಾಡಿ.', apk_s2: 'ಅನುಮತಿ ನೀಡಿ Install ಟ್ಯಾಪ್ ಮಾಡಿ.'
-      },
-      ml: {
-        nav_cinema: 'സിനിമ', nav_map: 'ദക്ഷിണേന്ത്യ 3D മാപ്പ്', nav_roles: 'ഉപയോക്താക്കൾ', nav_trust: 'വിശ്വാസം', nav_download: 'ഡൗൺലോഡ്', nav_cta: 'ആപ്പ് നേടൂ',
-        hero_badge: '5 ദക്ഷിണേന്ത്യൻ സംസ്ഥാനങ്ങളിൽ ലൈവ്', hero_title_1: 'ദക്ഷിണേന്ത്യൻ ഹൈവേ', hero_title_2: 'കുടുംബം, 24/7 കണക്റ്റഡ്.',
-        hero_subtitle: 'തമിഴ്‌നാട്, കേരളം, കർണാടക, ആന്ധ്രാപ്രദേശ്, തെലങ്കാന എന്നിവിടങ്ങളിലെ RTO-പരിശോധിച്ച ഡ്രൈവർമാരെയും ഉടമകളെയും 24/7 മെക്കാനിക്കുകളെയും ബന്ധിപ്പിക്കുന്നു.',
-        btn_win: 'Windows .EXE', btn_apk: 'Android .APK', btn_hide_ui: 'UI മറയ്ക്കുക', btn_show_ui: 'UI കാണിക്കുക',
-        cam_auto: 'ഓട്ടോ സിനിമ', cam_eagle: 'ഈഗിൾ വ്യൂ', cam_front: 'മുന്നിൽ', cam_side: 'വശം', cam_rear: 'പിന്നിൽ',
-        light_sunset: 'സൂര്യാസ്തമയം', light_day: 'പകൽ', light_night: 'രാത്രി',
-        map_eyebrow: '3D ദക്ഷിണേന്ത്യ & തമിഴ്‌നാട് മാപ്പ്', map_title: '5 സംസ്ഥാനങ്ങൾ. തുറമുഖങ്ങൾ, നദികൾ, മലകൾ & ഹൈവേകൾ.',
-        map_desc: 'തമിഴ്‌നാടും ദക്ഷിണേന്ത്യയും 3D-യിൽ കാണൂ. സജീവ ട്രക്കുകളും 24/7 മെക്കാനിക്കുകളും അറിയാൻ ഏതെങ്കിലും ജില്ലയിൽ ക്ലിക്ക് ചെയ്യുക.',
-        map_tilt_flat: 'ഫ്ലാറ്റ് വ്യൂ', map_tilt_3d: '3D വ്യൂ', st_all: 'മുഴുവൻ ദക്ഷിണേന്ത്യ',
-        lbl_trucks: 'ട്രക്കുകൾ', lbl_mechs: 'മെക്കാനിക്', lbl_sos: 'SOS സമയം',
-        stat_drivers: 'പരിശോധിച്ച ഡ്രൈവർമാർ', stat_owners: 'ഫ്ലീറ്റ് ഉടമകൾ', stat_mechanics: '24/7 മെക്കാനിക്കുകൾ', stat_states: 'ദക്ഷിണ സംസ്ഥാനങ്ങൾ',
-        roles_eyebrow: 'ഹൈവേ കുടുംബത്തിനായി', roles_title: 'ഒരു പ്ലാറ്റ്‌ഫോം. മൂന്ന് തൂണുകൾ.',
-        tab_drivers: 'ട്രക്ക് ഡ്രൈവർമാർ', tab_owners: 'ഫ്ലീറ്റ് ഉടമകൾ', tab_mechanics: 'ഹൈവേ മെക്കാനിക്കുകൾ',
-        trust_eyebrow: '100% പരിശോധിച്ച നെറ്റ്‌വർക്ക്', trust_title: 'വിശ്വസ്തരും പരിചയസമ്പന്നരുമായ വിദഗ്ധർ മാത്രം',
-        t1_title: 'RTO ലൈസൻസ് പരിശോധന', t1_desc: 'ഓരോ ഡ്രൈവറുടെയും ഹെവി ലൈസൻസും ആധാറും RTO വഴി പരിശോധിക്കുന്നു.',
-        t2_title: '5+ വർഷം പരിചയം', t2_desc: 'മൾട്ടി-ആക്സിൽ, തുറമുഖം, ചുരം പാതകളിൽ പരിചയമുള്ള ഡ്രൈവർമാർ.',
-        t3_title: '18 മിനിറ്റിൽ SOS', t3_desc: 'എല്ലാ ദേശീയ പാതകളിലും അംഗീകൃത ഡീസൽ, ടയർ മെക്കാനിക്കുകൾ.',
-        t4_title: 'നേരിട്ടുള്ള പേയ്‌മെന്റ്', t4_desc: 'ഇടനിലക്കാരില്ലാതെ ഉടമയും ഡ്രൈവറും തമ്മിൽ നേരിട്ടുള്ള സുതാര്യമായ പേയ്‌മെന്റ്.',
-        dl_eyebrow: 'ഔദ്യോഗിക പതിപ്പ്', dl_title: 'NammaDrivers ഡൗൺലോഡ്', dl_desc: 'ഫ്ലീറ്റ് ഉടമകൾക്കായി Windows ആപ്പും ഡ്രൈവർ/മെക്കാനിക്കുകൾക്കായി Android APK-യും.',
-        dl_win_title: 'Windows ഡെസ്‌ക്‌ടോപ്പ് ആപ്പ്', dl_win_desc: 'നിരവധി ട്രക്കുകൾ നിയന്ത്രിക്കുന്ന ഉടമകൾക്കും ട്രാൻസ്‌പോർട്ട് ഓഫീസുകൾക്കും.', dl_win_btn: 'NammaDrivers-Setup.exe ഡൗൺലോഡ്',
-        dl_apk_title: 'മൊബൈൽ ആപ്പ് (ഡ്രൈവർ & മെക്കാനിക്)', dl_apk_desc: 'വൺ-ടാപ്പ് GPS SOS-ഉം 6 ഭാഷാ പിന്തുണയുമുള്ള ഹൈവേ മൊബൈൽ ആപ്പ്.', dl_apk_btn: 'NammaDrivers.apk ഡൗൺലോഡ്',
-        footer_copy: '© 2026 NammaDrivers. തമിഴ്‌നാട് & ദക്ഷിണേന്ത്യൻ ഗതാഗത സമൂഹത്തിനായി.',
-        modal_verified: 'പരിശോധിച്ച ഔദ്യോഗിക ഇൻസ്റ്റാളർ • nammadrivers.com', modal_fallback: 'ഡൗൺലോഡ് ആരംഭിച്ചില്ലെങ്കിൽ ഇവിടെ ക്ലിക്ക് ചെയ്യുക',
-        modal_steps_hdr: 'വേഗത്തിലുള്ള 2-ഘട്ട ഇൻസ്റ്റാൾ', modal_close: 'അടയ്ക്കുക',
-        win_label: 'Windows-നുള്ള NammaDrivers', apk_label: 'Android-നുള്ള NammaDrivers',
-        win_s1: 'ബ്രൗസർ ഡൗൺലോഡുകളിൽ നിന്ന് NammaDrivers-Setup.exe തുറക്കുക.', win_s2: 'SmartScreen വന്നാൽ "More info" → "Run anyway" ക്ലിക്ക് ചെയ്യുക.',
-        apk_s1: 'Downloads ഫോൾഡറിൽ NammaDrivers.apk ടാപ്പ് ചെയ്യുക.', apk_s2: 'അനുമതി നൽകി Install ടാപ്പ് ചെയ്യുക.'
-      }
-    };
-
-    function toggleLangMenu() {
-      document.getElementById('langDropdown').classList.toggle('hidden');
-    }
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('#langMenuBtn') && !e.target.closest('#langDropdown')) {
-        document.getElementById('langDropdown').classList.add('hidden');
-      }
-    });
-
-    function setLanguage(lang) {
-      currentLang = I18N[lang] ? lang : 'en';
-      localStorage.setItem('nd_lang_v2', currentLang);
-      document.documentElement.lang = currentLang;
-      document.getElementById('currentLangLabel').textContent = LANG_LABELS[currentLang];
-      document.getElementById('langDropdown').classList.add('hidden');
-
-      const dict = I18N[currentLang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (dict[k]) el.textContent = dict[k];
-      });
-      document.getElementById('toggleUiLabel').textContent = uiHidden ? dict.btn_show_ui : dict.btn_hide_ui;
-      document.getElementById('mapTiltLabel').textContent = mapTilted ? dict.map_tilt_flat : dict.map_tilt_3d;
-      switchRole(activeRoleKey);
-    }
-
-    // =========================================
-    // 3. SOUTH INDIA 5-STATE & 19-DISTRICT ATLAS DATA
-    // =========================================
-    const DISTRICTS = {
-      thoothukudi: { state: 'Tamil Nadu', stKey: 'tn', hw: 'NH-38 / NH-44', title: 'Thoothukudi', lm: 'V.O.C. Port & Pearl City', desc: 'International container port, salt pans, and southern industrial freight hub with 24/7 heavy-vehicle mechanic response.', trucks: '460+', mechs: '58', sos: '14m' },
-      chennai: { state: 'Tamil Nadu', stKey: 'tn', hw: 'NH-48 / NH-16', title: 'Chennai', lm: 'Chennai Port & Marina Lighthouse', desc: 'South India’s premier automobile, electronics, and port container logistics gateway.', trucks: '1,540+', mechs: '185', sos: '12m' },
-      coimbatore: { state: 'Tamil Nadu', stKey: 'tn', hw: 'NH-544', title: 'Coimbatore', lm: 'Textile Capital & Western Ghats', desc: 'Industrial manufacturing belt linking Tiruppur knitwear, pump foundries, and Kerala interstate ghat routes.', trucks: '960+', mechs: '122', sos: '13m' },
-      madurai: { state: 'Tamil Nadu', stKey: 'tn', hw: 'NH-44 / NH-38', title: 'Madurai', lm: 'Meenakshi Temple & Southern Hub', desc: 'Central southern freight junction connecting Tamil Nadu to Thoothukudi Port and Kanyakumari.', trucks: '710+', mechs: '96', sos: '14m' },
-      trichy: { state: 'Tamil Nadu', stKey: 'tn', hw: 'NH-38 / NH-83', title: 'Trichy', lm: 'Rockfort & Heart of Tamil Nadu', desc: 'Geographic hub of Tamil Nadu freight movement with rapid 24/7 diesel & tyre mechanic coverage.', trucks: '590+', mechs: '84', sos: '15m' },
-      salem: { state: 'Tamil Nadu', stKey: 'tn', hw: 'NH-44 / NH-544', title: 'Salem', lm: 'Steel City & Yercaud Hills', desc: 'Major Tamil Nadu transport hub serving steel plants, sago mills, and 4 intersecting National Highways.', trucks: '780+', mechs: '102', sos: '14m' },
-      tirunelveli: { state: 'Tamil Nadu', stKey: 'tn', hw: 'NH-44', title: 'Tirunelveli', lm: 'Nellaiappar Temple & Wind Corridor', desc: 'Key southern NH-44 stretch for wind-turbine logistics, cement plants, and agricultural freight.', trucks: '380+', mechs: '50', sos: '15m' },
-      kanyakumari: { state: 'Tamil Nadu', stKey: 'tn', hw: 'NH-44 End', title: 'Kanyakumari', lm: 'Thiruvalluvar Statue & Three Seas', desc: 'Southernmost NH-44 terminus handling coastal fisheries, rubber, and cross-border Kerala cargo.', trucks: '290+', mechs: '40', sos: '16m' },
-      bengaluru: { state: 'Karnataka', stKey: 'ka', hw: 'NH-44 / NH-48', title: 'Bengaluru', lm: 'Tech & Interstate Logistics Hub', desc: 'Massive interstate freight interchange connecting Tamil Nadu, Andhra Pradesh, and Maharashtra.', trucks: '1,820+', mechs: '210', sos: '13m' },
-      mysuru: { state: 'Karnataka', stKey: 'ka', hw: 'NH-275', title: 'Mysuru', lm: 'Mysuru Palace & Silk Corridor', desc: 'Key southern Karnataka distribution hub linking Bengaluru to Coorg, Ooty, and Wayanad.', trucks: '440+', mechs: '56', sos: '15m' },
-      mangaluru: { state: 'Karnataka', stKey: 'ka', hw: 'NH-66', title: 'Mangaluru', lm: 'New Mangalore Port & Coast', desc: 'Major Arabian Sea port handling coffee exports, petrochemicals, and coastal NH-66 freight.', trucks: '520+', mechs: '68', sos: '15m' },
-      kochi: { state: 'Kerala', stKey: 'kl', hw: 'NH-66 / NH-544', title: 'Kochi', lm: 'Cochin International Container Port', desc: 'Kerala’s commercial maritime gateway linking spices, marine exports, and Coimbatore highways.', trucks: '680+', mechs: '88', sos: '14m' },
-      trivandrum: { state: 'Kerala', stKey: 'kl', hw: 'NH-66', title: 'Thiruvananthapuram', lm: 'Vizhinjam Deepwater Port', desc: 'Southern Kerala logistics corridor connecting Vizhinjam International Port to Kanyakumari.', trucks: '410+', mechs: '52', sos: '15m' },
-      kozikode: { state: 'Kerala', stKey: 'kl', hw: 'NH-66', title: 'Kozhikode', lm: 'Malabar Spice & Timber Hub', desc: 'Northern Kerala coastal freight center with 24/7 ghat-road breakdown mechanic support.', trucks: '370+', mechs: '46', sos: '16m' },
-      vizag: { state: 'Andhra Pradesh', stKey: 'ap', hw: 'NH-16', title: 'Visakhapatnam', lm: 'Vizag Port & Steel Plant', desc: 'East coast deepwater port handling steel, iron ore, and heavy industrial container cargo.', trucks: '840+', mechs: '96', sos: '14m' },
-      vijayawada: { state: 'Andhra Pradesh', stKey: 'ap', hw: 'NH-16 / NH-65', title: 'Vijayawada', lm: 'Krishna River & Auto Nagar', desc: 'One of Asia’s largest truck & auto-parts hubs connecting Chennai, Hyderabad, and Vizag.', trucks: '920+', mechs: '140', sos: '12m' },
-      tirupati: { state: 'Andhra Pradesh', stKey: 'ap', hw: 'NH-71', title: 'Tirupati', lm: 'Tirumala Hills & Electronics Hub', desc: 'Strategic border freight hub connecting Chennai, Bengaluru, and Rayalaseema.', trucks: '460+', mechs: '58', sos: '15m' },
-      hyderabad: { state: 'Telangana', stKey: 'ts', hw: 'NH-44 / NH-65', title: 'Hyderabad', lm: 'Charminar & Pharma/IT Corridor', desc: 'Central Deccan logistics powerhouse linking North India to Tamil Nadu along NH-44.', trucks: '1,650+', mechs: '192', sos: '13m' },
-      warangal: { state: 'Telangana', stKey: 'ts', hw: 'NH-163', title: 'Warangal', lm: 'Kakatiya Arch & Cotton Market', desc: 'Major Telangana agricultural, granite, and cotton freight junction.', trucks: '430+', mechs: '54', sos: '16m' }
-    };
-
-    function selectDistrict(key) {
-      const d = DISTRICTS[key];
-      if (!d) return;
-      document.getElementById('distStateBadge').textContent = d.state;
-      document.getElementById('distHighway').textContent = d.hw;
-      document.getElementById('distTitle').textContent = d.title;
-      document.getElementById('distLandmark').textContent = d.lm;
-      document.getElementById('distDesc').textContent = d.desc;
-      document.getElementById('distTrucks').textContent = d.trucks;
-      document.getElementById('distMechanics').textContent = d.mechs;
-      document.getElementById('distSos').textContent = d.sos;
-      const card = document.getElementById('districtCard');
-      card.classList.remove('panel-fade');
-      void card.offsetWidth;
-      card.classList.add('panel-fade');
-    }
-
-    function filterState(st) {
-      document.querySelectorAll('.state-tab').forEach(b => {
-        b.classList.remove('bg-saffron', 'text-plumDeep');
-        b.classList.add('bg-white/10');
-      });
-      const activeBtn = document.getElementById(`st-${st}`);
-      if (activeBtn) {
-        activeBtn.classList.remove('bg-white/10');
-        activeBtn.classList.add('bg-saffron', 'text-plumDeep');
-      }
-      ['tn', 'kl', 'ka', 'ap', 'ts'].forEach(code => {
-        const el = document.getElementById(`shape-${code}`);
-        if (el) el.classList.toggle('state-dimmed', st !== 'all' && st !== code);
-      });
-      const defaults = { tn: 'thoothukudi', kl: 'kochi', ka: 'bengaluru', ap: 'vijayawada', ts: 'hyderabad', all: 'thoothukudi' };
-      selectDistrict(defaults[st] || 'thoothukudi');
-    }
-
-    let mapTilted = true;
-    function toggleMapTilt() {
-      mapTilted = !mapTilted;
-      const board = document.getElementById('mapBoard');
-      board.classList.toggle('tilted', mapTilted);
-      board.classList.toggle('flat', !mapTilted);
-      const dict = I18N[currentLang];
-      document.getElementById('mapTiltLabel').textContent = mapTilted ? dict.map_tilt_flat : dict.map_tilt_3d;
-    }
-
-    // =========================================
-    // 4. ROLE COMMAND DECK WITH FRIENDLY CHARACTERS
-    // =========================================
-    let activeRoleKey = 'drivers';
-    const roleCharacters = {
-      drivers: `<svg viewBox="0 0 280 220" class="w-full max-w-xs mx-auto" fill="none"><circle cx="140" cy="110" r="90" fill="#ff9f1c" fill-opacity="0.16"/><g class="char-breathe"><g class="char-wave"><path d="M185 130 Q214 108 222 82" stroke="#ff9f1c" stroke-width="18" stroke-linecap="round"/><circle cx="224" cy="76" r="10" fill="#d99b66"/></g><rect x="92" y="114" width="96" height="72" rx="28" fill="#ff9f1c"/><rect x="128" y="92" width="24" height="24" rx="10" fill="#d99b66"/><circle cx="140" cy="72" r="32" fill="#e3a873"/><path d="M108 68 C108 42 172 42 172 68 C164 54 118 54 108 68 Z" fill="#1e293b"/><g class="char-blink"><circle cx="128" cy="70" r="3.6" fill="#0f172a"/><circle cx="152" cy="70" r="3.6" fill="#0f172a"/></g><path d="M128 86 Q140 96 152 86" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round"/><circle cx="140" cy="168" r="32" stroke="#334155" stroke-width="8" fill="#0e0b1a" fill-opacity="0.4"/><circle cx="140" cy="168" r="8" fill="#ff9f1c"/></g></svg>`,
-      owners: `<svg viewBox="0 0 280 220" class="w-full max-w-xs mx-auto" fill="none"><circle cx="140" cy="110" r="90" fill="#00c2ff" fill-opacity="0.16"/><g class="char-breathe"><rect x="90" y="114" width="100" height="74" rx="28" fill="#0284c7"/><rect x="128" y="92" width="24" height="24" rx="10" fill="#d99b66"/><circle cx="140" cy="70" r="31" fill="#e3a873"/><path d="M108 64 C110 38 172 38 172 64 C162 52 122 50 108 64 Z" fill="#0f172a"/><g class="char-blink"><circle cx="128" cy="70" r="3.4" fill="#0f172a"/><circle cx="152" cy="70" r="3.4" fill="#0f172a"/></g><path d="M128 86 Q140 94 152 86" stroke="#7c2d12" stroke-width="2.6" stroke-linecap="round"/><rect x="94" y="142" width="92" height="52" rx="10" fill="#0e0b1a" stroke="#00c2ff" stroke-width="2.5"/><path d="M108 180 L126 164 L144 172 L172 154" stroke="#00d68f" stroke-width="3" stroke-linecap="round"/></g></svg>`,
-      mechanics: `<svg viewBox="0 0 280 220" class="w-full max-w-xs mx-auto" fill="none"><circle cx="140" cy="110" r="90" fill="#00d68f" fill-opacity="0.16"/><g class="char-breathe"><g class="char-wrench"><path d="M188 136 L224 90" stroke="#00d68f" stroke-width="16" stroke-linecap="round"/><circle cx="226" cy="86" r="9" fill="#d99b66"/><path d="M214 62 L242 90" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/></g><rect x="92" y="114" width="96" height="74" rx="28" fill="#00d68f"/><rect x="128" y="92" width="24" height="24" rx="10" fill="#d99b66"/><circle cx="140" cy="72" r="31" fill="#e3a873"/><path d="M108 62 C108 38 172 38 172 62 Z" fill="#059669"/><rect x="106" y="56" width="76" height="8" rx="4" fill="#ff9f1c"/><g class="char-blink"><circle cx="128" cy="73" r="3.5" fill="#0f172a"/><circle cx="152" cy="73" r="3.5" fill="#0f172a"/></g><path d="M128 87 Q140 96 152 87" stroke="#7c2d12" stroke-width="2.6" stroke-linecap="round"/></g></svg>`
-    };
-
-    const roleData = {
-      drivers: { badge: 'RTO VERIFIED DRIVERS', color: 'text-saffron bg-saffron/15', title: 'Drive Safely Across All 5 South Indian States', desc: 'One-tap 24/7 highway mechanic SOS with live GPS pin, verified fleet owners, and direct on-time payouts in your own language.', points: ['One-tap 24/7 Highway Mechanic SOS with live GPS', 'Verified fleet owners & direct zero-delay payouts', '6 South Indian & Hindi languages built for road ease'] },
-      owners: { badge: 'EXPERIENCED FLEET OWNERS', color: 'text-cyanElec bg-cyanElec/15', title: 'Command Your Entire Fleet From Windows Desktop', desc: 'Run multi-state South Indian operations with NammaDrivers (.exe). Assign verified drivers and cut highway downtime in half.', points: ['Dedicated Windows (.exe) live fleet dispatch suite', 'Instant access to RTO-verified, 5+ yr experienced drivers', 'Real-time breakdown SOS & mechanic arrival tracking'] },
-      mechanics: { badge: '24/7 HIGHWAY MECHANICS', color: 'text-emeraldHw bg-emeraldHw/15', title: 'Direct Breakdown Calls. Zero Middlemen.', desc: 'Receive instant GPS breakdown pings from stranded lorries near your highway workshop—grow steady income with zero commission cuts.', points: ['Instant nearby NH breakdown alerts with exact GPS', 'Direct call connection with drivers & fleet owners', 'Verified badge to attract steady highway fleet contracts'] }
-    };
-
-    function switchRole(key) {
-      activeRoleKey = key;
-      const r = roleData[key];
-      document.querySelectorAll('.role-tab').forEach(b => {
-        b.className = 'role-tab px-6 py-3 rounded-2xl font-bold text-sm sm:text-base bento-card text-slate-200';
-      });
-      document.getElementById(`tab-${key}`).className = 'role-tab px-6 py-3 rounded-2xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-saffron to-amber-400 text-plumDeep shadow-lg shadow-saffron/30';
-      document.getElementById('roleContainer').innerHTML = `
-        <div class="panel-fade grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-5">${roleCharacters[key]}</div>
-          <div class="lg:col-span-7">
-            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wider ${r.color}">${r.badge}</span>
-            <h3 class="mt-4 font-display font-black text-2xl sm:text-4xl text-white">${r.title}</h3>
-            <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">${r.desc}</p>
-            <ul class="mt-6 space-y-3">
-              ${r.points.map(p => `<li class="flex items-start gap-3 text-slate-100 text-sm sm:text-base"><span class="mt-1 w-5 h-5 rounded-full bg-emeraldHw/20 text-emeraldHw flex items-center justify-center shrink-0 text-xs font-bold">✓</span><span>${p}</span></li>`).join('')}
-            </ul>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================
-    // 5. UI HELPERS & CLEAN DOWNLOAD MODAL
-    // =========================================
-    let uiHidden = false;
-    function toggleCinemaUI() {
-      uiHidden = !uiHidden;
-      document.getElementById('heroOverlay').classList.toggle('cinema-ui-hidden', uiHidden);
-      document.getElementById('toggleUiLabel').textContent = uiHidden ? I18N[currentLang].btn_show_ui : I18N[currentLang].btn_hide_ui;
-    }
-
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
-
-    function showDownloadModal(platform) {
-      const cfg = DOWNLOAD_CONFIG[platform];
-      const d = I18N[currentLang];
-      document.getElementById('modalTitle').textContent = platform === 'windows' ? d.win_label : d.apk_label;
-      document.getElementById('modalSubtitle').textContent = cfg.size;
-      document.getElementById('modalFilename').textContent = cfg.filename;
-      const steps = platform === 'windows' ? [d.win_s1, d.win_s2] : [d.apk_s1, d.apk_s2];
-      document.getElementById('modalSteps').innerHTML = steps.map(s => `<li>${s}</li>`).join('');
-      const modal = document.getElementById('downloadModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeDownloadModal() {
-      const modal = document.getElementById('downloadModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-    document.getElementById('downloadModal').addEventListener('click', (e) => { if (e.target.id === 'downloadModal') closeDownloadModal(); });
-
-    // Scroll Reveal & Counters
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          entry.target.querySelectorAll('.counter').forEach(el => {
-            if (el.dataset.done) return;
-            el.dataset.done = '1';
-            const target = parseInt(el.dataset.target, 10);
-            const start = performance.now();
-            (function tick(now) {
-              const p = Math.min((now - start) / 1300, 1);
-              el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target).toLocaleString();
-              if (p < 1) requestAnimationFrame(tick);
-            })(start);
-          });
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-    // =========================================
-    // 6. CARTOON-CINEMATIC 3D HIGHWAY WORLD (THREE.JS r128)
-    // =========================================
-    let cameraMode = 'auto';
-    let applyLightingFn = null;
-
-    function setCameraMode(mode) {
-      cameraMode = mode;
-      document.querySelectorAll('.cam-btn').forEach(b => b.className = 'cam-btn px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10');
-      const a = document.getElementById(`cam-${mode}`);
-      if (a) a.className = 'cam-btn px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-saffron text-plumDeep';
-    }
-
-    function setLightingMode(mode) {
-      document.querySelectorAll('.light-btn').forEach(b => b.className = 'light-btn px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10');
-      const st = { sunset: 'bg-gradient-to-r from-saffron to-coral text-plumDeep', day: 'bg-gradient-to-r from-sky-400 to-cyanElec text-plumDeep', night: 'bg-indigo-700 text-cyanElec border border-cyanElec/40' };
-      const a = document.getElementById(`light-${mode}`);
-      if (a) a.className = `light-btn px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold ${st[mode]}`;
-      if (applyLightingFn) applyLightingFn(mode);
-    }
-
-    function makeTex(w, h, fn) {
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      fn(c.getContext('2d'), w, h);
-      const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
-    }
-
-    function initCinema3D() {
-      const canvas = document.getElementById('cinema-canvas');
-      let renderer;
-      try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
-      catch (e) { document.getElementById('webglFallback').classList.remove('hidden'); return; }
-
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.18;
-
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x2d183b, 0.0038);
-
-      const camera = new THREE.PerspectiveCamera(48, canvas.clientWidth / canvas.clientHeight, 0.5, 550);
-      camera.position.set(18, 12, 26);
-
-      const hemi = new THREE.HemisphereLight(0xffd7a8, 0x1e1b4b, 0.95); scene.add(hemi);
-      const dir = new THREE.DirectionalLight(0xffa94d, 1.9); dir.position.set(-60, 48, -80); scene.add(dir);
-
-      const skyMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false });
-      scene.add(new THREE.Mesh(new THREE.SphereGeometry(420, 32, 20), skyMat));
-
-      const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(15, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffd166, fog: false }));
-      sunMesh.position.set(-90, 50, -260); scene.add(sunMesh);
-
-      const groundMat = new THREE.MeshStandardMaterial({ color: 0x1d3b24, roughness: 0.92 });
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(740, 740), groundMat);
-      ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
-
-      // 4-Lane Highway + Service Lane
-      const roadTex = makeTex(512, 512, (ctx, w, h) => {
-        ctx.fillStyle = '#1f2633'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#ff9f1c'; ctx.fillRect(14, 0, 8, h); ctx.fillRect(w - 22, 0, 8, h);
-        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(w / 2 - 10, 0, 4, h); ctx.fillRect(w / 2 + 6, 0, 4, h);
-        ctx.fillStyle = '#ffffff';
-        for (let y = 0; y < h; y += 64) { ctx.fillRect(w * 0.25 - 3, y, 6, 34); ctx.fillRect(w * 0.75 - 3, y, 6, 34); }
-      });
-      roadTex.wrapS = THREE.RepeatWrapping; roadTex.wrapT = THREE.RepeatWrapping; roadTex.repeat.set(1, 24);
-      const road = new THREE.Mesh(new THREE.PlaneGeometry(25, 520), new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.82 }));
-      road.rotation.x = -Math.PI / 2; scene.add(road);
-
-      const median = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.75, 520), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
-      median.position.set(0, 0.35, 0); scene.add(median);
-
-      // Layered Western Ghats Hills
-      const hillMat1 = new THREE.MeshStandardMaterial({ color: 0x262147, flatShading: true });
-      const hillMat2 = new THREE.MeshStandardMaterial({ color: 0x1b4332, flatShading: true });
-      for (let i = 0; i < 18; i++) {
-        const side = i % 2 === 0 ? -1 : 1;
-        const h = 22 + Math.random() * 28, r = 28 + Math.random() * 24;
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), i % 2 === 0 ? hillMat1 : hillMat2);
-        cone.position.set(side * (72 + Math.random() * 82), h / 2 - 2, -220 + i * 26);
-        scene.add(cone);
-      }
-
-      // Fluffy Cartoon Clouds
-      const clouds = [];
-      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffe8cc, roughness: 0.9, transparent: true, opacity: 0.88 });
-      for (let i = 0; i < 14; i++) {
-        const cg = new THREE.Group();
-        for (let j = 0; j < 3; j++) {
-          const puff = new THREE.Mesh(new THREE.SphereGeometry(5 + Math.random() * 4, 10, 10), cloudMat);
-          puff.position.set(j * 5 - 5, Math.random() * 2, Math.random() * 3); puff.scale.set(1.4, 0.7, 1); cg.add(puff);
-        }
-        cg.position.set((Math.random() - 0.5) * 260, 48 + Math.random() * 26, -240 + Math.random() * 340);
-        scene.add(cg); clouds.push(cg);
-      }
-
-      const scrollingProps = [], palmCrowns = [], windmillRotors = [], wavingArms = [];
-      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
-      const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.6, roughness: 0.4 });
-      const poolMat = new THREE.MeshBasicMaterial({
-        map: makeTex(128, 128, (ctx, w, h) => {
-          const g = ctx.createRadialGradient(w/2, h/2, 4, w/2, h/2, w/2);
-          g.addColorStop(0, 'rgba(255, 224, 102, 0.58)'); g.addColorStop(1, 'rgba(255, 224, 102, 0)');
-          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-        }), transparent: true, opacity: 0.5, depthWrite: false
-      });
-
-      // Coconut Palms
-      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x7c4a21 });
-      const frondMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, side: THREE.DoubleSide });
-      for (let z = -200; z <= 120; z += 22) {
-        [-17 - Math.random() * 7, 17 + Math.random() * 7].forEach(x => {
-          const g = new THREE.Group();
-          const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.42, 7.6, 6), trunkMat);
-          tr.position.y = 3.8; tr.rotation.z = x > 0 ? -0.1 : 0.1; g.add(tr);
-          const cr = new THREE.Group(); cr.position.set(x > 0 ? -0.4 : 0.4, 7.5, 0);
-          for (let i = 0; i < 6; i++) {
-            const f = new THREE.Mesh(new THREE.ConeGeometry(0.88, 3.6, 4), frondMat);
-            f.rotation.z = Math.PI / 2.4; f.rotation.y = (i / 6) * Math.PI * 2; cr.add(f);
-          }
-          g.add(cr); g.position.set(x, 0, z + Math.random() * 4); scene.add(g);
-          palmCrowns.push(cr); scrollingProps.push({ obj: g, speed: 1 });
-        });
-      }
-
-      // Wind Turbines
-      [[-44, -155], [-52, -35], [46, -105], [42, 40]].forEach(([x, z]) => {
-        const g = new THREE.Group();
-        const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.78, 25, 8), whiteMat); tw.position.y = 12.5; g.add(tw);
-        const rot = new THREE.Group(); rot.position.set(0, 25, 0.6);
-        for (let i = 0; i < 3; i++) {
-          const bl = new THREE.Mesh(new THREE.BoxGeometry(0.45, 9.5, 0.12), whiteMat); bl.position.y = 4.75;
-          const pv = new THREE.Group(); pv.rotation.z = (i * Math.PI * 2) / 3; pv.add(bl); rot.add(pv);
-        }
-        g.add(rot); g.position.set(x, 0, z); scene.add(g);
-        windmillRotors.push(rot); scrollingProps.push({ obj: g, speed: 0.85 });
-      });
-
-      // Street Lamps & Kilometer Stones
-      for (let z = -180; z <= 120; z += 36) {
-        const g = new THREE.Group();
-        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 9, 6), poleMat); p.position.y = 4.5;
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.14, 0.14), poleMat); arm.position.y = 9;
-        const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.18, 0.3), new THREE.MeshBasicMaterial({ color: 0xfef08a })); b1.position.set(-1.9, 8.85, 0);
-        const b2 = b1.clone(); b2.position.x = 1.9;
-        const p1 = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), poolMat); p1.rotation.x = -Math.PI / 2; p1.position.set(-4.5, 0.03, 0);
-        const p2 = p1.clone(); p2.position.x = 4.5;
-        g.add(p, arm, b1, b2, p1, p2); g.position.set(0, 0, z); scene.add(g);
-        scrollingProps.push({ obj: g, speed: 1 });
-      }
-
-      // 1) AMMA HIGHWAY HOTEL • 24/7 (Terracotta Roof, Neon Sign, Lanterns, Tables)
-      const hotel = new THREE.Group();
-      const hotelSignTex = makeTex(512, 128, (ctx, w, h) => {
-        ctx.fillStyle = '#7c2d12'; ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = '#ff9f1c'; ctx.lineWidth = 10; ctx.strokeRect(8, 8, w - 16, h - 16);
-        ctx.fillStyle = '#fef08a'; ctx.font = '900 40px Outfit, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('AMMA HIGHWAY HOTEL • 24/7', w / 2, 78);
-      });
-      const hBody = new THREE.Mesh(new THREE.BoxGeometry(9.5, 4.6, 14), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 }));
-      hBody.position.set(0, 2.3, 0);
-      const hRoof = new THREE.Mesh(new THREE.ConeGeometry(8.8, 3.2, 4), new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.6 }));
-      hRoof.rotation.y = Math.PI / 4; hRoof.position.set(0, 6.2, 0);
-      const hSign = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.8, 12), new THREE.MeshBasicMaterial({ map: hotelSignTex }));
-      hSign.position.set(-4.9, 5.2, 0);
-      const hWin = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.8, 8), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
-      hWin.position.set(-4.8, 2.4, 0);
-      hotel.add(hBody, hRoof, hSign, hWin);
-      hotel.position.set(20.5, 0, -140); scene.add(hotel);
-      scrollingProps.push({ obj: hotel, speed: 1 });
-
-      // 2) 24/7 TYRE & MECHANIC SHOP + TEA KADA (Striped Awning, Stacked Tires, Waving Mechanic)
-      const shop = new THREE.Group();
-      const shopSignTex = makeTex(512, 128, (ctx, w, h) => {
-        ctx.fillStyle = '#065f46'; ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = '#00d68f'; ctx.lineWidth = 8; ctx.strokeRect(8, 8, w - 16, h - 16);
-        ctx.fillStyle = '#ffffff'; ctx.font = '900 42px Outfit, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('24/7 TYRE & MECHANIC', w / 2, 78);
-      });
-      const sBox = new THREE.Mesh(new THREE.BoxGeometry(7.5, 4.2, 11), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
-      sBox.position.set(0, 2.1, 0);
-      const sAwning = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.35, 11.4), new THREE.MeshStandardMaterial({ color: 0xff4d6d }));
-      sAwning.position.set(4.6, 3.6, 0); sAwning.rotation.z = -0.25;
-      const sSign = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.6, 10), new THREE.MeshBasicMaterial({ map: shopSignTex }));
-      sSign.position.set(3.9, 4.8, 0);
-      // Stacked Black Tires
-      const tireStackMat = new THREE.MeshStandardMaterial({ color: 0x0f172a });
-      for (let t = 0; t < 4; t++) {
-        const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.35, 12), tireStackMat);
-        tr.position.set(5.2, 0.2 + t * 0.36, 4.2); shop.add(tr);
-      }
-      // Waving 3D Mechanic Character
-      const mechChar = new THREE.Group();
-      const mBody = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 1.1, 8), new THREE.MeshStandardMaterial({ color: 0x00d68f })); mBody.position.y = 0.85;
-      const mHead = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), new THREE.MeshStandardMaterial({ color: 0xd99b66 })); mHead.position.y = 1.65;
-      const mArm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.7, 0.16), new THREE.MeshStandardMaterial({ color: 0x00d68f })); mArm.position.set(0, 1.45, -0.45);
-      mechChar.add(mBody, mHead, mArm); mechChar.position.set(5.4, 0, -2.5); shop.add(mechChar);
-      wavingArms.push(mArm);
-
-      shop.add(sBox, sAwning, sSign); shop.position.set(-20.5, 0, -45); scene.add(shop);
-      scrollingProps.push({ obj: shop, speed: 1 });
-
-      // 3) PETROL BUNK / FUEL STATION (Illuminated Canopy + Pumps)
-      const bunk = new THREE.Group();
-      const canopy = new THREE.Mesh(new THREE.BoxGeometry(10, 0.8, 13), new THREE.MeshStandardMaterial({ color: 0x00c2ff, emissive: 0x0284c7, emissiveIntensity: 0.4 }));
-      canopy.position.set(0, 5.6, 0);
-      [-3.5, 3.5].forEach(px => {
-        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 5.6, 8), whiteMat);
-        col.position.set(px, 2.8, 0); bunk.add(col);
-        const pump = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.8, 0.7), new THREE.MeshStandardMaterial({ color: 0xff9f1c }));
-        pump.position.set(px, 0.9, 2.2); bunk.add(pump);
-      });
-      bunk.add(canopy); bunk.position.set(21, 0, 55); scene.add(bunk);
-      scrollingProps.push({ obj: bunk, speed: 1 });
-
-      // 4) OVERHEAD NH-44 TOLL / GANTRY ARCH
-      const gantryTex = makeTex(1024, 220, (ctx, w, h) => {
-        ctx.fillStyle = '#065f46'; ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 10; ctx.strokeRect(12, 12, w - 24, h - 24);
-        ctx.fillStyle = '#ffffff'; ctx.font = '900 46px Outfit, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('NH-44 • CHENNAI • MADURAI • THOOTHUKUDI • BENGALURU • KOCHI', w / 2, 108);
-        ctx.fillStyle = '#fde047'; ctx.font = '800 32px Inter, sans-serif';
-        ctx.fillText('NAMMADRIVERS 24/7 SOUTH INDIA CORRIDOR  ↓   ↓   ↓', w / 2, 168);
-      });
-      [-85, 85].forEach(z => {
-        const g = new THREE.Group();
-        const l1 = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 11, 8), poleMat); l1.position.set(-13, 5.5, 0);
-        const l2 = l1.clone(); l2.position.x = 13;
-        const brd = new THREE.Mesh(new THREE.BoxGeometry(26.4, 3.6, 0.45), new THREE.MeshStandardMaterial({ map: gantryTex, emissive: 0x064e3b, emissiveIntensity: 0.35 }));
-        brd.position.set(0, 9.6, 0); g.add(l1, l2, brd); g.position.set(0, 0, z); scene.add(g);
-        scrollingProps.push({ obj: g, speed: 1 });
-      });
-
-      // =========================================
-      // ANIMATED 3D VEHICLES
-      // =========================================
-      const allWheels = [];
-      const wheelGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.44, 14).rotateZ(Math.PI / 2);
-      const tireMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 });
-      const rimMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.25 });
-      const glassMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.1, metalness: 0.9 });
-      const beamMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
-
-      function addWheel(parent, x, y, z, s = 1) {
-        const wg = new THREE.Group();
-        wg.add(new THREE.Mesh(wheelGeo, tireMat), new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.47, 8).rotateZ(Math.PI / 2), rimMat));
-        wg.scale.setScalar(s); wg.position.set(x, y, z); parent.add(wg); allWheels.push(wg);
-      }
-
-      // A) HERO 10-WHEELER SOUTH INDIAN LORRY
-      const heroTruck = new THREE.Group();
-      const sideTex = makeTex(1024, 340, (ctx, w, h) => {
-        ctx.fillStyle = '#140e26'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#ff9f1c'; ctx.fillRect(0, h - 72, w, 44);
-        ctx.fillStyle = '#00d68f'; ctx.fillRect(0, h - 28, w, 28);
-        ctx.fillStyle = '#ffffff'; ctx.font = '900 100px Outfit, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('NAMMA DRIVERS', w / 2, 155);
-        ctx.fillStyle = '#00c2ff'; ctx.font = '700 34px Inter, sans-serif';
-        ctx.fillText('SOUTH INDIA 24/7 HIGHWAY NETWORK', w / 2, 222);
-      });
-      const backTex = makeTex(512, 512, (ctx, w, h) => {
-        ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = '#ff9f1c'; ctx.lineWidth = 18; ctx.strokeRect(18, 18, w - 36, h - 36);
-        ctx.fillStyle = '#fde047'; ctx.font = '900 60px Outfit, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('HORN OK', w / 2, 165); ctx.fillStyle = '#00d68f'; ctx.fillText('PLEASE • TN', w / 2, 245);
-        ctx.fillStyle = '#ffffff'; ctx.font = '700 30px Inter, sans-serif'; ctx.fillText('NAMMADRIVERS.COM', w / 2, 350);
-        ctx.fillStyle = '#ff4d6d'; ctx.fillRect(60, 412, 120, 32); ctx.fillRect(w - 180, 412, 120, 32);
-      });
-      const trailer = new THREE.Mesh(new THREE.BoxGeometry(2.75, 3.1, 8.8), [
-        new THREE.MeshStandardMaterial({ map: sideTex }), new THREE.MeshStandardMaterial({ map: sideTex }),
-        new THREE.MeshStandardMaterial({ color: 0x0d9488 }), new THREE.MeshStandardMaterial({ color: 0x0f172a }),
-        new THREE.MeshStandardMaterial({ map: backTex }), new THREE.MeshStandardMaterial({ color: 0x1e293b })
-      ]);
-      trailer.position.set(0, 2.55, 1.5); heroTruck.add(trailer);
-
-      const cab = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.55, 2.6), new THREE.MeshStandardMaterial({ color: 0xff9f1c, roughness: 0.35 }));
-      cab.position.set(0, 2.2, -4.4);
-      const cabStripe = new THREE.Mesh(new THREE.BoxGeometry(2.64, 0.36, 2.64), new THREE.MeshStandardMaterial({ color: 0x00d68f })); cabStripe.position.set(0, 1.45, -4.4);
-      const roofCarrier = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.42, 2.1), new THREE.MeshStandardMaterial({ color: 0xd97706 })); roofCarrier.position.set(0, 3.68, -4.3);
-      const windshield = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.95, 0.12), glassMat); windshield.position.set(0, 2.7, -5.72);
-      const grille = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.72, 0.14), rimMat); grille.position.set(0, 1.55, -5.72);
-      heroTruck.add(cab, cabStripe, roofCarrier, windshield, grille);
-
-      [-0.95, 0.95].forEach(lx => {
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(1.6, 12, 12, 1, true), beamMat);
-        cone.rotation.x = Math.PI / 2; cone.position.set(lx, 1.1, -11.7); heroTruck.add(cone);
-      });
-      const exhaustPuffs = [];
-      for (let i = 0; i < 6; i++) {
-        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.35 }));
-        heroTruck.add(puff); exhaustPuffs.push({ mesh: puff, phase: i / 6, side: i % 2 === 0 ? -1.36 : 1.36 });
-      }
-      [-1.34, 1.34].forEach(wx => { addWheel(heroTruck, wx, 0.65, -4.4, 1.05); addWheel(heroTruck, wx, 0.65, 2.4, 1.05); addWheel(heroTruck, wx, 0.65, 4.1, 1.05); });
-      heroTruck.position.set(3.4, 0, 0); scene.add(heroTruck);
-
-      // B) 24/7 SOS MECHANIC VAN
-      const mechVan = new THREE.Group();
-      const vanBody = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.85, 4.9), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
-      vanBody.position.y = 1.45;
-      const vanStripe = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.55, 4.92), new THREE.MeshStandardMaterial({ color: 0x00d68f })); vanStripe.position.y = 1.0;
-      const beaconA = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.22, 0.25), new THREE.MeshBasicMaterial({ color: 0xff9f1c })); beaconA.position.set(-0.35, 2.5, -1.5);
-      const beaconB = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.22, 0.25), new THREE.MeshBasicMaterial({ color: 0x00c2ff })); beaconB.position.set(0.35, 2.5, -1.5);
-      mechVan.add(vanBody, vanStripe, beaconA, beaconB);
-      [-1.08, 1.08].forEach(wx => { addWheel(mechVan, wx, 0.5, -1.5, 0.8); addWheel(mechVan, wx, 0.5, 1.5, 0.8); });
-      mechVan.position.set(8.2, 0, 18); scene.add(mechVan);
-
-      // C) ICONIC YELLOW & BLACK AUTO-RICKSHAW (TUK-TUK) IN SERVICE LANE
-      const autoRick = new THREE.Group();
-      const aBase = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.75, 2.3), new THREE.MeshStandardMaterial({ color: 0xfacc15 })); aBase.position.y = 0.75;
-      const aTop = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.85, 1.8), new THREE.MeshStandardMaterial({ color: 0x0f172a })); aTop.position.set(0, 1.52, 0.15);
-      autoRick.add(aBase, aTop);
-      addWheel(autoRick, 0, 0.35, -0.95, 0.52); addWheel(autoRick, -0.68, 0.35, 0.8, 0.52); addWheel(autoRick, 0.68, 0.35, 0.8, 0.52);
-      autoRick.position.set(11.1, 0, -25); scene.add(autoRick);
-
-      // D) STATE EXPRESS BUS & SEDAN
-      const bus = new THREE.Group();
-      const bBody = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.85, 9.6), new THREE.MeshStandardMaterial({ color: 0x0284c7 })); bBody.position.y = 2.15;
-      const bStripe = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.45, 9.62), new THREE.MeshStandardMaterial({ color: 0xfacc15 })); bStripe.position.y = 1.45;
-      bus.add(bBody, bStripe);
-      [-1.28, 1.28].forEach(wx => { addWheel(bus, wx, 0.6, -3.2, 0.95); addWheel(bus, wx, 0.6, 3.2, 0.95); });
-      bus.position.set(-4.2, 0, -60); bus.rotation.y = Math.PI; scene.add(bus);
-
-      const sedan = new THREE.Group();
-      const sBody = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.72, 4.1), new THREE.MeshStandardMaterial({ color: 0xff4d6d, metalness: 0.6, roughness: 0.25 })); sBody.position.y = 0.82;
-      const sCab = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.58, 1.9), glassMat); sCab.position.set(0, 1.38, 0.1);
-      sedan.add(sBody, sCab);
-      [-0.95, 0.95].forEach(wx => { addWheel(sedan, wx, 0.42, -1.25, 0.68); addWheel(sedan, wx, 0.42, 1.25, 0.68); });
-      sedan.position.set(8.4, 0, -45); scene.add(sedan);
-
-      // E) 4 SOARING FLAPPING EAGLES
-      const eagles = [];
-      const eMat = new THREE.MeshStandardMaterial({ color: 0x78350f, side: THREE.DoubleSide });
-      for (let i = 0; i < 4; i++) {
-        const eg = new THREE.Group();
-        eg.add(new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.6, 6).rotateX(Math.PI / 2), eMat));
-        const lw = new THREE.Group(); const lm = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 0.7), eMat); lm.position.x = -1.2; lw.add(lm);
-        const rw = new THREE.Group(); const rm = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 0.7), eMat); rm.position.x = 1.2; rw.add(rm);
-        eg.add(lw, rw); scene.add(eg);
-        eagles.push({ g: eg, lw, rw, a: (i / 4) * Math.PI * 2, r: 18 + i * 7, h: 22 + i * 4, s: 0.34 + i * 0.05 });
-      }
-
-      // Dynamic Sky Modes
-      const skyTex = {
-        sunset: makeTex(64, 256, (c, w, h) => { const g = c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#0e0b1a'); g.addColorStop(0.35,'#3b185f'); g.addColorStop(0.65,'#e85d04'); g.addColorStop(0.8,'#ff9f1c'); g.addColorStop(1,'#1a1230'); c.fillStyle=g; c.fillRect(0,0,w,h); }),
-        day: makeTex(64, 256, (c, w, h) => { const g = c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#0284c7'); g.addColorStop(0.5,'#38bdf8'); g.addColorStop(1,'#e0f2fe'); c.fillStyle=g; c.fillRect(0,0,w,h); }),
-        night: makeTex(64, 256, (c, w, h) => { const g = c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#05030d'); g.addColorStop(0.6,'#140e2b'); g.addColorStop(1,'#1e1b4b'); c.fillStyle=g; c.fillRect(0,0,w,h); })
-      };
-
-      applyLightingFn = (mode) => {
-        skyMat.map = skyTex[mode]; skyMat.needsUpdate = true;
-        if (mode === 'sunset') { scene.fog.color.setHex(0x2d183b); hemi.intensity = 0.95; dir.intensity = 1.9; beamMat.opacity = 0.22; poolMat.opacity = 0.45; }
-        else if (mode === 'day') { scene.fog.color.setHex(0x93c5fd); hemi.intensity = 1.2; dir.intensity = 2.1; beamMat.opacity = 0.04; poolMat.opacity = 0.05; }
-        else { scene.fog.color.setHex(0x0a0718); hemi.intensity = 0.55; dir.intensity = 0.85; beamMat.opacity = 0.38; poolMat.opacity = 0.82; }
-      };
-      applyLightingFn('sunset');
-
-      const seq = ['eagle', 'front', 'side', 'rear', 'orbit'];
-      const tPos = new THREE.Vector3(), tLook = new THREE.Vector3(), cLook = new THREE.Vector3(3.4, 2, 0);
-      let mx = 0, my = 0;
-      window.addEventListener('mousemove', e => { mx = (e.clientX / window.innerWidth - 0.5) * 2; my = (e.clientY / window.innerHeight - 0.5) * 2; });
-      window.addEventListener('resize', () => {
-        const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-        camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
-      });
-
-      const clock = new THREE.Clock();
-      let animId;
-      function animate() {
-        animId = requestAnimationFrame(animate);
-        const dt = Math.min(clock.getDelta(), 0.05), t = clock.getElapsedTime();
-
-        roadTex.offset.y -= dt * 1.5;
-        scrollingProps.forEach(item => { item.obj.position.z += 36 * item.speed * dt; if (item.obj.position.z > 130) item.obj.position.z -= 330; });
-        palmCrowns.forEach((c, i) => c.rotation.z = Math.sin(t * 2 + i) * 0.08);
-        windmillRotors.forEach(r => r.rotation.z -= dt * 1.9);
-        wavingArms.forEach(a => a.rotation.z = Math.sin(t * 7) * 0.65);
-        clouds.forEach(c => { c.position.x += dt * 1.1; if (c.position.x > 140) c.position.x = -140; });
-        allWheels.forEach(w => w.rotation.x -= dt * 12);
-        heroTruck.position.y = Math.sin(t * 14) * 0.035;
-
-        exhaustPuffs.forEach(p => {
-          const cy = (t * 0.9 + p.phase) % 1;
-          p.mesh.position.set(p.side, 4.35 + cy * 1.9, -3.05 + cy * 3.6);
-          p.mesh.scale.setScalar(0.55 + cy * 2.1); p.mesh.material.opacity = (1 - cy) * 0.35;
-        });
-
-        mechVan.position.z -= dt * 12; if (mechVan.position.z < -95) mechVan.position.z = 55;
-        beaconA.visible = Math.sin(t * 22) > 0; beaconB.visible = !beaconA.visible;
-        autoRick.position.z -= dt * 5; if (autoRick.position.z < -110) autoRick.position.z = 65;
-        sedan.position.z -= dt * 16; if (sedan.position.z < -120) sedan.position.z = 65;
-        bus.position.z += dt * 50; if (bus.position.z > 110) bus.position.z = -185;
-
-        eagles.forEach(e => {
-          e.a += dt * e.s;
-          e.g.position.set(Math.cos(e.a) * e.r, e.h + Math.sin(t * 1.5 + e.a) * 2, Math.sin(e.a) * e.r - 15);
-          e.g.rotation.y = -e.a; e.g.rotation.z = 0.22;
-          const fl = Math.sin(t * 6.5 + e.a) * 0.45; e.lw.rotation.z = fl; e.rw.rotation.z = -fl;
-        });
-
-        const shot = cameraMode === 'auto' ? seq[Math.floor(t / 6) % seq.length] : cameraMode;
-        if (shot === 'eagle') { tPos.set(Math.sin(t * 0.35) * 24 + 4, 21 + Math.cos(t * 0.4) * 3, 24 + Math.cos(t * 0.35) * 10); tLook.set(3.4, 2.5, -6); }
-        else if (shot === 'front') { tPos.set(7.5 + mx * 1.5, 3.2 + my * 0.6, -15.5); tLook.set(3.4, 2.2, 0); }
-        else if (shot === 'side') { tPos.set(19.5, 4.4 + my * 0.8, 2 + Math.sin(t * 0.4) * 4); tLook.set(3.4, 2.3, -1); }
-        else if (shot === 'rear') { tPos.set(4.5 + mx * 1.8, 4.2 + my * 0.6, 17.5); tLook.set(3.4, 2.4, -12); }
-        else { tPos.set(Math.cos(t * 0.28) * 26 + 3.4, 9.5, Math.sin(t * 0.28) * 26); tLook.set(3.4, 2.4, 0); }
-
-        camera.position.lerp(tPos, Math.min(dt * 2.4, 1));
-        cLook.lerp(tLook, Math.min(dt * 3.0, 1));
-        camera.lookAt(cLook);
-        renderer.render(scene, camera);
-      }
-      animate();
-      window.addEventListener('beforeunload', () => { cancelAnimationFrame(animId); renderer.dispose(); });
-    }
-
-    window.onload = function() {
-      setLanguage(currentLang);
-      selectDistrict('thoothukudi');
-      initCinema3D();
-    };
-  </script>
 </body>
 </html>
