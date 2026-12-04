@@ -263,9 +263,9 @@
 
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#highway" class="hover:text-amber-400 transition-colors">Highway Live</a>
           <a href="#network" class="hover:text-amber-400 transition-colors">TN Network</a>
           <a href="#roles" class="hover:text-amber-400 transition-colors">Roles</a>
-          <a href="#how-it-works" class="hover:text-amber-400 transition-colors">How It Works</a>
           <a href="#download" class="hover:text-amber-400 transition-colors">Download</a>
         </nav>
 
@@ -284,9 +284,9 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800/80 bg-slate-950/95 backdrop-blur-xl px-4 py-4 space-y-2">
+      <a href="#highway" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-amber-400 font-medium">Highway Live</a>
       <a href="#network" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-amber-400 font-medium">TN Network</a>
       <a href="#roles" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-amber-400 font-medium">Roles</a>
-      <a href="#how-it-works" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-amber-400 font-medium">How It Works</a>
       <a href="#download" class="mobile-link block px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-center mt-2">Get the App</a>
     </div>
   </header>
@@ -296,7 +296,7 @@
     <!-- =========================================
          2. DYNAMIC ANIMATED HERO SECTION
          ========================================= -->
-    <section class="relative pt-28 sm:pt-36 pb-10 sm:pb-16 overflow-hidden">
+    <section id="highway" class="relative pt-28 sm:pt-36 pb-10 sm:pb-16 overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <!-- Live Badge -->
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border-emerald-500/30 mb-6">
@@ -313,22 +313,22 @@
           <span class="bg-gradient-to-r from-amber-400 via-amber-300 to-cyan-400 bg-clip-text text-transparent">Highways, Together.</span>
         </h1>
 
-        <!-- Subheadline -->
-        <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          One unified platform connecting <strong class="text-white">Truck Drivers</strong>, <strong class="text-white">Fleet Owners</strong>, and <strong class="text-white">24/7 Highway Mechanics</strong> from Chennai to Tuticorin. Faster dispatches, zero stranded hours.
-        </p>
-
-        <!-- Dual CTA Buttons -->
+        <!-- Direct Action Buttons -->
         <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button onclick="openDownloadModal('windows')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-bold text-base hover:brightness-110 active:scale-[0.98] transition-all glow-amber">
+          <a href="./downloads/NammaDrivers-Setup.exe" download="NammaDrivers-Setup.exe" onclick="showDownloadConfirmation('windows')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-bold text-base hover:brightness-110 active:scale-[0.98] transition-all glow-amber">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
-            <span>Download Windows (.exe)</span>
-          </button>
+            <span>Download Windows .exe</span>
+          </a>
 
-          <button onclick="openDownloadModal('mobile')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl glass-card border-cyan-500/40 text-white font-semibold text-base hover:border-cyan-400 hover:bg-slate-800/70 active:scale-[0.98] transition-all glow-cyan">
+          <a href="./downloads/NammaDrivers.apk" download="NammaDrivers.apk" onclick="showDownloadConfirmation('android')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl glass-card border-cyan-500/40 text-white font-semibold text-base hover:border-cyan-400 hover:bg-slate-800/70 active:scale-[0.98] transition-all glow-cyan">
             <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            <span>Get Mobile App</span>
-          </button>
+            <span>Download Android .apk</span>
+          </a>
+
+          <a href="#network" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl border border-slate-700/80 text-slate-200 font-semibold text-base hover:border-amber-400/60 hover:text-amber-300 transition-all">
+            <span>Explore Network</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
         </div>
 
         <!-- Quick Trust Strip -->
@@ -385,6 +385,13 @@
             <!-- Subtle Stars & Moon -->
             <circle cx="1040" cy="56" r="22" fill="#FEF3C7" opacity="0.14" />
             <circle cx="1040" cy="56" r="14" fill="#FDE68A" opacity="0.85" />
+            <!-- Moving Clouds -->
+            <g class="animate-hills" opacity="0.18" fill="#CBD5E1">
+              <path d="M140 72 Q155 56 175 64 Q192 52 212 66 Q226 66 226 76 L134 76 Q134 72 140 72 Z" />
+              <path d="M520 52 Q536 38 558 46 Q576 36 596 48 Q610 50 610 58 L514 58 Q514 52 520 52 Z" />
+              <path d="M740 72 Q755 56 775 64 Q792 52 812 66 Q826 66 826 76 L734 76 Q734 72 740 72 Z" />
+              <path d="M1120 52 Q1136 38 1158 46 Q1176 36 1196 48 Q1210 50 1210 58 L1114 58 Q1114 52 1120 52 Z" />
+            </g>
             <g fill="#E2E8F0" opacity="0.6">
               <circle cx="120" cy="40" r="1.5" />
               <circle cx="290" cy="65" r="1.2" />
@@ -567,7 +574,7 @@
                 <!-- Van Body -->
                 <g class="truck-suspension">
                   <!-- Flashing Emergency Service Beacon -->
-                  <rect x="64" y="4" width="16" height="7" rx="3" fill="#06B6D4" class="beacon-flash" />
+                  <rect x="64" y="4" width="16" height="7" rx="3" fill="#F59E0B" class="beacon-flash" />
                   <!-- Main Chassis -->
                   <path d="M10 22 C10 14 16 10 24 10 L92 10 C102 10 112 16 122 28 L142 32 C148 34 150 40 150 48 L150 54 L6 54 L6 28 C6 24 8 22 10 22 Z" fill="#0F172A" stroke="#06B6D4" stroke-width="2" />
                   <!-- Emerald Accent Stripe -->
@@ -857,12 +864,12 @@
               <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
                 <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Windows 10 / 11 (64-bit)</li>
                 <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Multi-truck live dispatch dashboard</li>
-                <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Installer size: 68.4 MB (Signed)</li>
+                <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> File: <code class="text-amber-300">NammaDrivers-Setup.exe</code></li>
               </ul>
             </div>
-            <button onclick="openDownloadModal('windows')" class="mt-8 w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-bold text-base hover:brightness-110 active:scale-[0.98] transition-all glow-amber">
+            <a href="./downloads/NammaDrivers-Setup.exe" download="NammaDrivers-Setup.exe" onclick="showDownloadConfirmation('windows')" class="mt-8 w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-bold text-base text-center hover:brightness-110 active:scale-[0.98] transition-all glow-amber block">
               Download NammaDrivers-Setup.exe
-            </button>
+            </a>
           </div>
 
           <!-- Mobile App Card -->
@@ -879,12 +886,12 @@
               <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
                 <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Android 8.0+ (Works on 4G/Low Signal)</li>
                 <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> Instant GPS mechanic &amp; trip matching</li>
-                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> App size: 24.2 MB</li>
+                <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> File: <code class="text-cyan-300">NammaDrivers.apk</code></li>
               </ul>
             </div>
-            <button onclick="openDownloadModal('mobile')" class="mt-8 w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold text-base hover:brightness-110 active:scale-[0.98] transition-all glow-cyan">
+            <a href="./downloads/NammaDrivers.apk" download="NammaDrivers.apk" onclick="showDownloadConfirmation('android')" class="mt-8 w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold text-base text-center hover:brightness-110 active:scale-[0.98] transition-all glow-cyan block">
               Download NammaDrivers.apk
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -925,7 +932,7 @@
   </footer>
 
   <!-- =========================================
-       INTERACTIVE DOWNLOAD MODAL
+       DOWNLOAD CONFIRMATION MODAL
        ========================================= -->
   <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
     <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border-slate-700/70 relative animate-[panelFadeIn_0.3s_ease-out]">
@@ -933,29 +940,35 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <div id="modalIcon" class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-5"></div>
-      <h3 id="modalTitle" class="font-display font-bold text-2xl text-white">Preparing Download...</h3>
-      <p id="modalSubtitle" class="text-sm text-slate-400 mt-1">NammaDrivers-Setup-v2.4.0.exe • 68.4 MB</p>
+      <div id="modalIcon" class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5"></div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Your download has started</span>
+      </div>
+      <h3 id="modalTitle" class="font-display font-bold text-2xl text-white">NammaDrivers for Windows</h3>
+      <p id="modalSubtitle" class="text-sm text-slate-400 mt-1">Windows 10 / 11 (64-bit)</p>
 
-      <!-- Progress Bar -->
-      <div class="mt-6">
-        <div class="flex justify-between text-xs font-medium mb-2">
-          <span id="modalStatus" class="text-amber-400">Connecting to nammadrivers.com CDN...</span>
-          <span id="modalPercent" class="text-slate-300">0%</span>
-        </div>
-        <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
-          <div id="modalBar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-200"></div>
-        </div>
+      <!-- Exact File Path -->
+      <div class="mt-4 p-3 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-between gap-2">
+        <code id="modalFilePath" class="text-xs text-amber-300 break-all">./downloads/NammaDrivers-Setup.exe</code>
       </div>
 
-      <div id="modalFooter" class="mt-6 hidden">
-        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs leading-relaxed">
-          <strong>Package Ready!</strong> Replace the simulated trigger in <code>index.html</code> with your hosted <code>.exe</code> or <code>.apk</code> file URL on <strong>nammadrivers.com</strong> when you upload.
-        </div>
-        <button onclick="closeDownloadModal()" class="mt-4 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-colors">
-          Done
-        </button>
+      <!-- Direct Fallback Link -->
+      <p class="mt-3 text-xs text-slate-400">
+        <a id="modalFallbackLink" href="./downloads/NammaDrivers-Setup.exe" download="NammaDrivers-Setup.exe" class="text-cyan-400 hover:text-cyan-300 underline font-medium">
+          Click here if the download didn't start automatically
+        </a>
+      </p>
+
+      <!-- Quick 2-Step Install Instructions -->
+      <div class="mt-5 p-4 rounded-2xl bg-slate-900/70 border border-slate-700/60">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">Quick 2-Step Install</h4>
+        <ol id="modalSteps" class="space-y-2 text-xs text-slate-300 list-decimal list-inside leading-relaxed"></ol>
       </div>
+
+      <button onclick="closeDownloadModal()" class="mt-5 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-colors">
+        Close
+      </button>
     </div>
   </div>
 
@@ -963,6 +976,32 @@
        VANILLA JAVASCRIPT (INTERACTIVITY & ANIMATION)
        ========================================= -->
   <script>
+    // =========================================
+    // DOWNLOAD CONFIGURATION (Update URLs here if moving to GitHub Releases)
+    // =========================================
+    const DOWNLOAD_CONFIG = {
+      windows: {
+        url: './downloads/NammaDrivers-Setup.exe',
+        filename: 'NammaDrivers-Setup.exe',
+        label: 'NammaDrivers for Windows',
+        size: 'Windows 10 / 11 (64-bit)',
+        steps: [
+          'Open <strong>NammaDrivers-Setup.exe</strong> from your browser downloads.',
+          'If Windows SmartScreen appears, click <strong>More info → Run anyway</strong> to complete setup.'
+        ]
+      },
+      android: {
+        url: './downloads/NammaDrivers.apk',
+        filename: 'NammaDrivers.apk',
+        label: 'NammaDrivers for Android',
+        size: 'Android 8.0+',
+        steps: [
+          'Tap <strong>NammaDrivers.apk</strong> in your notification bar or Downloads folder.',
+          'If prompted, tap <strong>Settings → Allow from this source</strong>, then tap <strong>Install</strong>.'
+        ]
+      }
+    };
+
     // 1. Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -1156,58 +1195,39 @@
     // Initialize default role
     switchRole('drivers');
 
-    // 5. Interactive Download Modal
-    let downloadTimer = null;
+    // 5. Download Confirmation Modal
+    function showDownloadConfirmation(platform) {
+      const config = DOWNLOAD_CONFIG[platform];
+      if (!config) return;
 
-    function openDownloadModal(platform) {
       const modal = document.getElementById('downloadModal');
       const icon = document.getElementById('modalIcon');
       const title = document.getElementById('modalTitle');
       const subtitle = document.getElementById('modalSubtitle');
-      const status = document.getElementById('modalStatus');
-      const percent = document.getElementById('modalPercent');
-      const bar = document.getElementById('modalBar');
-      const footer = document.getElementById('modalFooter');
-
-      clearInterval(downloadTimer);
-      bar.style.width = '0%';
-      percent.textContent = '0%';
-      footer.classList.add('hidden');
+      const filePath = document.getElementById('modalFilePath');
+      const fallbackLink = document.getElementById('modalFallbackLink');
+      const stepsEl = document.getElementById('modalSteps');
 
       if (platform === 'windows') {
         icon.className = 'w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-5';
         icon.innerHTML = `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>`;
-        title.textContent = 'Downloading Windows App';
-        subtitle.textContent = 'NammaDrivers-Setup-v2.4.0.exe • 68.4 MB';
       } else {
         icon.className = 'w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-5';
         icon.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
-        title.textContent = 'Downloading Mobile App';
-        subtitle.textContent = 'NammaDrivers-v2.4.0.apk • 24.2 MB';
       }
 
-      status.textContent = 'Connecting to nammadrivers.com...';
+      title.textContent = config.label;
+      subtitle.textContent = config.size;
+      filePath.textContent = config.url;
+      fallbackLink.href = config.url;
+      fallbackLink.setAttribute('download', config.filename);
+      stepsEl.innerHTML = config.steps.map(step => `<li>${step}</li>`).join('');
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-
-      let progress = 0;
-      downloadTimer = setInterval(() => {
-        progress += Math.floor(Math.random() * 18) + 10;
-        if (progress >= 100) {
-          progress = 100;
-          clearInterval(downloadTimer);
-          status.textContent = 'Verified & Ready!';
-          footer.classList.remove('hidden');
-        } else if (progress > 45) {
-          status.textContent = 'Downloading package...';
-        }
-        bar.style.width = progress + '%';
-        percent.textContent = progress + '%';
-      }, 220);
     }
 
     function closeDownloadModal() {
-      clearInterval(downloadTimer);
       const modal = document.getElementById('downloadModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
